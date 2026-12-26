@@ -1,19 +1,3316 @@
-<!doctype html>
-<html>
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<title>My static Space</title>
-		<link rel="stylesheet" href="style.css" />
-	</head>
-	<body>
-		<div class="card">
-			<h1>Welcome to your static Space!</h1>
-			<p>You can modify this app directly by editing <i>index.html</i> in the Files and versions tab.</p>
-			<p>
-				Also don't forget to check the
-				<a href="https://huggingface.co/docs/hub/spaces" target="_blank">Spaces documentation</a>.
-			</p>
-		</div>
-	</body>
+<!DOCTYPE html>
+<html lang="id" class="antialiased">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daikibo. — Industrial Telemetry Analytics | Deloitte</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            deloitte: {
+              green: '#86BC25',
+              greenMid: '#43B02A',
+              greenDark: '#26890D',
+              orange: '#E35205',
+              amber: '#ED8B00',
+            },
+            light: {
+              bg: '#F5F6F8',
+              card: '#FFFFFF',
+              border: '#E2E4E8',
+              text: '#000000',
+              muted: '#53565A',
+            },
+            dark: {
+              bg: '#0B0C0E',
+              card: '#141619',
+              cardHover: '#1A1D22',
+              border: '#262A30',
+              text: '#FFFFFF',
+              muted: '#9EA3AB',
+            },
+          },
+          boxShadow: {
+            bento: '0 1px 2px rgba(0, 0, 0, 0.03), 0 6px 20px rgba(15, 23, 42, 0.035)',
+            'bento-hover': '0 4px 12px rgba(0, 0, 0, 0.05), 0 12px 28px rgba(15, 23, 42, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Apache ECharts CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      --bg-surface: #F5F6F8;
+      --bg-card: #FFFFFF;
+      --border-color: #E2E4E8;
+      --text-primary: #000000;
+      --text-secondary: #53565A;
+      --deloitte-green: #86BC25;
+      --deloitte-green-mid: #43B02A;
+      --deloitte-green-dark: #26890D;
+      --deloitte-orange: #E35205;
+      --deloitte-amber: #ED8B00;
+    }
+
+    html.dark {
+      --bg-surface: #0B0C0E;
+      --bg-card: #141619;
+      --border-color: #262A30;
+      --text-primary: #FFFFFF;
+      --text-secondary: #9EA3AB;
+    }
+
+    body {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    .bento-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1.5rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 6px 20px rgba(15, 23, 42, 0.03);
+      transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.2s ease;
+    }
+
+    html.dark .bento-card {
+      box-shadow: none;
+    }
+
+    .bento-card:hover {
+      border-color: rgba(134, 188, 37, 0.42);
+    }
+
+    /* Executive Gradient Accent Card (Deloitte Black -> Deep Forest -> Deloitte Green) */
+    .deloitte-hero-card {
+      background: radial-gradient(circle at 92% 12%, rgba(134, 188, 37, 0.45) 0%, rgba(38, 137, 13, 0.28) 38%, rgba(10, 14, 11, 0.96) 82%),
+                  linear-gradient(135deg, #000000 0%, #0E1F08 55%, #26890D 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .deloitte-hero-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 16px 16px;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+    html.dark ::-webkit-scrollbar-thumb {
+      background: rgba(158, 163, 171, 0.24);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #86BC25;
+    }
+
+    /* Sidebar Collapse Transition */
+    #sidebar {
+      transition: width 0.26s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    #sidebar.collapsed {
+      width: 5.25rem;
+    }
+    #sidebar.collapsed .sidebar-label,
+    #sidebar.collapsed .sidebar-badge,
+    #sidebar.collapsed .sidebar-promo {
+      display: none;
+    }
+    #sidebar.collapsed .nav-item {
+      justify-content: center;
+      padding-left: 0;
+      padding-right: 0;
+    }
+    #sidebar.collapsed .sidebar-brand-full {
+      display: none;
+    }
+    #sidebar.collapsed .sidebar-brand-short {
+      display: flex;
+    }
+    #sidebar.collapsed #collapse-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Active nav indicator bar */
+    .nav-item {
+      position: relative;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .nav-item.active {
+      background-color: #F2F6EA;
+      color: #000000;
+      font-weight: 600;
+    }
+    html.dark .nav-item.active {
+      background-color: rgba(134, 188, 37, 0.14);
+      color: #FFFFFF;
+    }
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 20%;
+      bottom: 20%;
+      width: 3.5px;
+      border-radius: 0 4px 4px 0;
+      background-color: #86BC25;
+    }
+
+    /* Clean Native Select Styling (single consistent arrow across all browsers) */
+    select.filter-select {
+      padding-left: 0.75rem;
+      padding-right: 0.75rem;
+      cursor: pointer;
+    }
+
+    /* Subtle pulse for live badge */
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+    .dot-pulse {
+      animation: softPulse 2.2s infinite ease-in-out;
+    }
+
+    /* Striped texture on healthy progress bar */
+    .bar-stripe {
+      background-image: linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.16) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255, 255, 255, 0.16) 50%,
+        rgba(255, 255, 255, 0.16) 75%,
+        transparent 75%,
+        transparent
+      );
+      background-size: 16px 16px;
+    }
+
+    /* Prevent flash before theme script applies */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+
+  <!-- Initialize Theme Synchronously to Avoid Flash -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem('daikibo-theme');
+      if (saved === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    })();
+  </script>
+</head>
+<body class="min-h-screen overflow-x-hidden selection:bg-deloitte-green/25 selection:text-black dark:selection:text-white">
+
+  <!-- Full-Screen Drag & Drop Overlay -->
+  <div id="drop-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-sm p-6 transition-opacity">
+    <div class="w-full max-w-lg rounded-3xl border-2 border-dashed border-deloitte-green bg-white dark:bg-dark-card p-10 text-center shadow-2xl">
+      <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-deloitte-green/15 text-deloitte-green">
+        <i data-lucide="file-json-2" class="h-8 w-8"></i>
+      </div>
+      <h3 class="text-xl font-bold text-light-text dark:text-dark-text">Lepaskan file JSON telemetri di sini</h3>
+      <p class="mt-2 text-sm text-light-muted dark:text-dark-muted">
+        Mendukung <span class="font-mono font-medium text-deloitte-green">daikibo-telemetry-data.json</span> — pemrosesan 100% di browser tanpa server.
+      </p>
+    </div>
+  </div>
+
+  <!-- Loading Overlay (for 60MB JSON auto-load / upload) -->
+  <div id="loading-overlay" class="fixed inset-0 z-40 hidden items-center justify-center bg-light-bg/85 dark:bg-dark-bg/85 backdrop-blur-md p-6">
+    <div class="w-full max-w-md rounded-3xl border border-light-border dark:border-dark-border bg-white dark:bg-dark-card p-7 shadow-xl">
+      <div class="flex items-center gap-3.5">
+        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-deloitte-green/15 text-deloitte-green">
+          <i data-lucide="cpu" class="h-6 w-6 animate-pulse"></i>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h4 id="loading-title" class="text-base font-bold text-light-text dark:text-dark-text">Memuat Telemetri Daikibo...</h4>
+          <p id="loading-sub" class="truncate text-xs text-light-muted dark:text-dark-muted">Menghubungkan ke daikibo-telemetry-data.json</p>
+        </div>
+      </div>
+      <div class="mt-5 h-2.5 w-full overflow-hidden rounded-full bg-light-bg dark:bg-dark-border">
+        <div id="loading-bar" class="h-full rounded-full bg-deloitte-green transition-all duration-200 bar-stripe" style="width: 18%;"></div>
+      </div>
+      <div class="mt-2.5 flex items-center justify-between text-[11px] font-medium text-light-muted dark:text-dark-muted">
+        <span id="loading-phase">Client-side JSON parser</span>
+        <span id="loading-pct" class="font-mono tabular-nums">18%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobile-backdrop" class="fixed inset-0 z-30 hidden bg-black/50 backdrop-blur-xs lg:hidden" onclick="toggleMobileSidebar(false)"></div>
+
+  <!-- App Shell -->
+  <div class="flex min-h-screen w-full">
+
+    <!-- ==================== LEFT SIDEBAR (COLLAPSIBLE) ==================== -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 flex w-[264px] -translate-x-full flex-col justify-between border-r border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 transition-transform duration-200">
+
+      <!-- Top Logo & Nav -->
+      <div class="flex flex-col overflow-y-auto">
+        <!-- Brand Header -->
+        <div class="flex h-[72px] items-center justify-between px-6 border-b border-transparent">
+          <button onclick="switchView('overview')" class="flex items-center gap-2 text-left focus:outline-none">
+            <span class="sidebar-brand-full text-2xl font-extrabold tracking-tight text-light-text dark:text-dark-text">
+              Daikibo<span class="text-deloitte-green">.</span>
+            </span>
+            <span class="sidebar-brand-short hidden h-9 w-9 items-center justify-center rounded-xl bg-black dark:bg-white text-white dark:text-black font-extrabold text-lg">
+              D<span class="text-deloitte-green">.</span>
+            </span>
+          </button>
+          <button onclick="toggleMobileSidebar(false)" class="rounded-lg p-1.5 text-light-muted hover:bg-light-bg dark:text-dark-muted dark:hover:bg-dark-border lg:hidden" aria-label="Tutup menu">
+            <i data-lucide="x" class="h-5 w-5"></i>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav class="mt-2 flex flex-col gap-1 px-3" aria-label="Navigasi utama">
+          <button data-view="overview" onclick="switchView('overview')" class="nav-item active flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13px] text-light-muted dark:text-dark-muted hover:bg-light-bg dark:hover:bg-dark-cardHover">
+            <i data-lucide="layout-grid" class="h-[18px] w-[18px] shrink-0"></i>
+            <span class="sidebar-label truncate">Overview</span>
+          </button>
+
+          <button data-view="factories" onclick="switchView('factories')" class="nav-item flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13px] text-light-muted dark:text-dark-muted hover:bg-light-bg dark:hover:bg-dark-cardHover">
+            <i data-lucide="factory" class="h-[18px] w-[18px] shrink-0"></i>
+            <span class="sidebar-label truncate">Factories &amp; Sections</span>
+          </button>
+
+          <button data-view="anomalies" onclick="switchView('anomalies')" class="nav-item flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13px] text-light-muted dark:text-dark-muted hover:bg-light-bg dark:hover:bg-dark-cardHover">
+            <i data-lucide="activity" class="h-[18px] w-[18px] shrink-0"></i>
+            <span class="sidebar-label flex-1 text-left whitespace-nowrap">Anomaly Detection</span>
+            <span id="nav-anomaly-badge" class="sidebar-badge shrink-0 rounded-full bg-deloitte-orange/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-deloitte-orange tabular-nums">0</span>
+          </button>
+
+          <button data-view="logs" onclick="switchView('logs')" class="nav-item flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13px] text-light-muted dark:text-dark-muted hover:bg-light-bg dark:hover:bg-dark-cardHover">
+            <i data-lucide="scroll-text" class="h-[18px] w-[18px] shrink-0"></i>
+            <span class="sidebar-label truncate">Machine Logs</span>
+          </button>
+        </nav>
+
+        <!-- Active Filter Summary Chip (shown only when filtered) -->
+        <div id="sidebar-filter-box" class="sidebar-promo mx-3 mt-5 hidden rounded-2xl border border-deloitte-green/35 bg-deloitte-green/10 p-3.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-deloitte-greenDark dark:text-deloitte-green">Filter Aktif</span>
+            <button onclick="resetFilters()" class="text-[11px] font-semibold text-light-muted hover:text-deloitte-orange dark:text-dark-muted">Reset</button>
+          </div>
+          <p id="sidebar-filter-text" class="mt-1 text-xs text-light-text dark:text-dark-text leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- Bottom Data Source Card & Collapse Toggle -->
+      <div class="flex flex-col gap-3 p-3">
+        <!-- Data Source Status Card (inspired by reference bottom card) -->
+        <div class="sidebar-promo rounded-2xl border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg p-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-light-muted dark:text-dark-muted">
+              <span id="dataset-status-dot" class="h-2 w-2 rounded-full bg-deloitte-green dot-pulse"></span>
+              <span id="dataset-source-label">Dataset Aktif</span>
+            </span>
+          </div>
+          <p id="dataset-filename" class="mt-1.5 truncate font-mono text-xs font-semibold text-light-text dark:text-dark-text">Memuat data...</p>
+          <p id="dataset-meta" class="mt-0.5 text-[11px] text-light-muted dark:text-dark-muted tabular-nums">—</p>
+          <button onclick="triggerFileUpload()" class="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-black dark:bg-deloitte-green px-3 py-2 text-xs font-semibold text-white dark:text-black transition hover:bg-deloitte-greenDark dark:hover:bg-deloitte-greenMid">
+            <i data-lucide="upload-cloud" class="h-3.5 w-3.5"></i>
+            <span>Muat JSON Baru</span>
+          </button>
+        </div>
+
+        <!-- Collapse Sidebar Button -->
+        <button id="collapse-sidebar-btn" onclick="toggleSidebarCollapse()" class="hidden lg:flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-medium text-light-muted dark:text-dark-muted hover:bg-light-bg dark:hover:bg-dark-cardHover hover:text-light-text dark:hover:text-dark-text transition">
+          <i id="collapse-icon" data-lucide="chevrons-left" class="h-4 w-4 shrink-0 transition-transform duration-200"></i>
+          <span class="sidebar-label">Collapse sidebar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <div class="flex min-w-0 flex-1 flex-col">
+
+      <!-- ==================== TOP BAR ==================== -->
+      <header class="sticky top-0 z-20 border-b border-light-border dark:border-dark-border bg-light-bg/90 dark:bg-dark-bg/90 backdrop-blur-md">
+        <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 lg:px-6">
+
+          <!-- Left: Mobile Menu + Search Input -->
+          <div class="flex flex-1 items-center gap-2.5 min-w-[210px] max-w-md">
+            <button onclick="toggleMobileSidebar(true)" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card text-light-text dark:text-dark-text lg:hidden" aria-label="Buka navigasi">
+              <i data-lucide="menu" class="h-5 w-5"></i>
+            </button>
+
+            <div class="relative flex-1">
+              <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-light-muted dark:text-dark-muted"></i>
+              <input
+                id="search-input"
+                type="text"
+                placeholder="Cari Device ID, Factory, Section..."
+                class="h-10 w-full rounded-xl border border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card pl-10 pr-8 text-xs font-medium text-light-text dark:text-dark-text placeholder:text-light-muted/75 dark:placeholder:text-dark-muted/75 focus:border-deloitte-green focus:outline-none focus:ring-2 focus:ring-deloitte-green/20 transition"
+              />
+              <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-light-muted hover:text-light-text dark:text-dark-muted dark:hover:text-white" aria-label="Hapus pencarian">
+                <i data-lucide="x" class="h-3.5 w-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Center/Right: Multi-level Filters + Upload + Theme + Deloitte Logo -->
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Factory / Country Filter -->
+            <select id="filter-factory" aria-label="Filter Negara dan Pabrik" class="filter-select h-10 rounded-xl border border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card pl-3 text-xs font-medium text-light-text dark:text-dark-text focus:border-deloitte-green focus:outline-none focus:ring-2 focus:ring-deloitte-green/20 transition">
+              <option value="all">Semua Factory</option>
+            </select>
+
+            <!-- Section Filter -->
+            <select id="filter-section" aria-label="Filter Section" class="filter-select h-10 rounded-xl border border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card pl-3 text-xs font-medium text-light-text dark:text-dark-text focus:border-deloitte-green focus:outline-none focus:ring-2 focus:ring-deloitte-green/20 transition">
+              <option value="all">Semua Section</option>
+            </select>
+
+            <!-- Device Type Filter -->
+            <select id="filter-device-type" aria-label="Filter Tipe Mesin" class="filter-select h-10 rounded-xl border border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card pl-3 text-xs font-medium text-light-text dark:text-dark-text focus:border-deloitte-green focus:outline-none focus:ring-2 focus:ring-deloitte-green/20 transition">
+              <option value="all">Semua Device Type</option>
+            </select>
+
+            <!-- Hidden File Input -->
+            <input id="json-file-input" type="file" accept=".json,application/json" class="hidden" />
+
+            <!-- Upload JSON Button -->
+            <button onclick="triggerFileUpload()" class="inline-flex h-10 items-center gap-2 rounded-xl border border-deloitte-green/40 bg-deloitte-green/12 px-3.5 text-xs font-semibold text-deloitte-greenDark dark:text-deloitte-green hover:bg-deloitte-green hover:text-black dark:hover:text-black transition" title="Upload atau drag-and-drop daikibo-telemetry-data.json">
+              <i data-lucide="upload" class="h-3.5 w-3.5"></i>
+              <span class="hidden sm:inline">Upload JSON</span>
+            </button>
+
+            <!-- Dual Theme Switch (Light / Dark) -->
+            <button id="theme-toggle" onclick="toggleTheme()" class="relative flex h-10 items-center gap-1.5 rounded-xl border border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card px-2.5 text-xs font-semibold text-light-text dark:text-dark-text hover:border-deloitte-green transition" title="Ganti Tema Light / Dark Mode" aria-label="Ganti Tema Light atau Dark Mode">
+              <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-light-bg dark:bg-transparent text-amber-500 dark:text-dark-muted transition">
+                <i data-lucide="sun" class="h-3.5 w-3.5"></i>
+              </span>
+              <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-transparent dark:bg-deloitte-green/20 text-light-muted dark:text-deloitte-green transition">
+                <i data-lucide="moon" class="h-3.5 w-3.5"></i>
+              </span>
+            </button>
+
+            <!-- Divider -->
+            <div class="hidden xl:block h-6 w-px bg-light-border dark:bg-dark-border mx-0.5"></div>
+
+            <!-- Deloitte Official Logo (Top-Right Corner, Dual-Theme Adapted) -->
+            <div class="flex items-center justify-center rounded-xl transition-all duration-200 dark:bg-white dark:px-3 dark:py-1.5 dark:shadow-sm" title="Deloitte Industrial Analytics">
+              <img
+                id="deloitte-logo-img"
+                src="DeloitteNewLogo.png"
+                alt="Deloitte."
+                class="h-6 sm:h-7 w-auto object-contain select-none"
+                onerror="this.style.display='none'; document.getElementById('deloitte-logo-fallback').classList.remove('hidden');"
+              />
+              <span id="deloitte-logo-fallback" class="hidden text-lg font-extrabold tracking-tight text-black select-none">
+                Deloitte<span class="text-deloitte-green">.</span>
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </header>
+
+      <!-- Toast Notification Banner -->
+      <div id="toast-container" class="pointer-events-none fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
+
+      <!-- ==================== MAIN WORKSPACE VIEWS ==================== -->
+      <main class="flex-1 p-4 lg:p-6">
+
+        <!-- ========================================================== -->
+        <!-- VIEW 1: OVERVIEW (MODERN BENTO GRID — 9 REQUESTED WIDGETS) -->
+        <!-- ========================================================== -->
+        <section id="view-overview" class="space-y-5">
+
+          <!-- ROW 1: Main Overview (6) | Summary Metrics (3) | Top Factory Status Card (3) -->
+          <div class="grid grid-cols-1 gap-5 xl:grid-cols-12">
+
+            <!-- WIDGET 1: Main Overview Card (Kiri Atas - Lebar) -->
+            <div class="bento-card flex flex-col justify-between p-5 sm:p-6 xl:col-span-6">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <div class="flex items-baseline gap-3">
+                    <h1 id="kpi-overall-health" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-light-text dark:text-dark-text tabular-nums">—%</h1>
+                    <span id="kpi-health-badge" class="inline-flex items-center gap-1 rounded-full bg-deloitte-green/15 px-2.5 py-0.5 text-xs font-bold text-deloitte-greenDark dark:text-deloitte-green">
+                      <i data-lucide="shield-check" class="h-3.5 w-3.5"></i>
+                      <span>Optimal</span>
+                    </span>
+                  </div>
+                  <p id="kpi-readings-subtitle" class="mt-1 text-xs font-medium text-light-muted dark:text-dark-muted tabular-nums">
+                    Overall Factory Health • — pembacaan telemetri
+                  </p>
+                </div>
+
+                <!-- Controls: Time Range + Chart Mode Switcher -->
+                <div class="flex flex-wrap items-center gap-2">
+                  <select id="filter-timerange" aria-label="Rentang waktu" class="filter-select h-8 rounded-lg border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg pl-2.5 text-[11px] font-semibold text-light-text dark:text-dark-text focus:border-deloitte-green focus:outline-none">
+                    <option value="all">All Time</option>
+                    <option value="7d">7 Hari Terakhir</option>
+                    <option value="3d">3 Hari Terakhir</option>
+                    <option value="24h">24 Jam Terakhir</option>
+                  </select>
+
+                  <div class="inline-flex rounded-lg border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg p-0.5">
+                    <button id="btn-chart-bar" onclick="setMainChartMode('bar')" class="rounded-md bg-white dark:bg-dark-card px-2 py-1 text-[11px] font-semibold text-light-text dark:text-dark-text shadow-xs transition" title="Dual Bar + Temp Line">
+                      <i data-lucide="bar-chart-3" class="h-3.5 w-3.5"></i>
+                    </button>
+                    <button id="btn-chart-area" onclick="setMainChartMode('area')" class="rounded-md px-2 py-1 text-[11px] font-semibold text-light-muted dark:text-dark-muted hover:text-light-text dark:hover:text-white transition" title="Stacked Area + Temp">
+                      <i data-lucide="area-chart" class="h-3.5 w-3.5"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Legend Strip -->
+              <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-light-muted dark:text-dark-muted">
+                <div class="flex flex-wrap items-center gap-4">
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="h-2.5 w-2.5 rounded-xs bg-deloitte-green"></span>
+                    <span>Healthy (<strong id="legend-healthy-count" class="text-light-text dark:text-dark-text tabular-nums">0</strong>)</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="h-2.5 w-2.5 rounded-xs bg-deloitte-orange"></span>
+                    <span>Unhealthy (<strong id="legend-unhealthy-count" class="text-light-text dark:text-dark-text tabular-nums">0</strong>)</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="h-0.5 w-3.5 rounded-full bg-deloitte-amber"></span>
+                    <span>Avg Temp (°C)</span>
+                  </span>
+                </div>
+                <span id="chart-granularity-label" class="font-mono text-[10px] uppercase tracking-wider">Daily Aggregation</span>
+              </div>
+
+              <!-- ECharts Container -->
+              <div id="chart-main-overview" class="mt-2 h-[245px] w-full"></div>
+            </div>
+
+            <!-- WIDGET 2: Summary Metrics Panel (Tengah Atas) -->
+            <div class="bento-card flex flex-col justify-between divide-y divide-light-border dark:divide-dark-border p-5 sm:p-6 xl:col-span-3">
+
+              <!-- Metric 1: Avg Operating Temp -->
+              <div class="pb-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-medium text-light-muted dark:text-dark-muted">Avg Operating Temp</span>
+                  <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-deloitte-green/12 text-deloitte-green">
+                    <i data-lucide="thermometer" class="h-4 w-4"></i>
+                  </span>
+                </div>
+                <div class="mt-1.5 flex items-baseline gap-2">
+                  <span id="metric-avg-temp" class="text-2xl sm:text-[28px] font-extrabold tracking-tight text-light-text dark:text-dark-text tabular-nums">—°C</span>
+                </div>
+                <div id="metric-temp-delta" class="mt-1.5 flex items-center gap-1 text-xs font-semibold text-deloitte-green tabular-nums">
+                  <i data-lucide="trending-down" class="h-3.5 w-3.5"></i>
+                  <span>—</span>
+                </div>
+              </div>
+
+              <!-- Metric 2: Total Downtime (Jam) -->
+              <div class="py-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-medium text-light-muted dark:text-dark-muted">Total Downtime (Jam)</span>
+                  <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-deloitte-orange/12 text-deloitte-orange">
+                    <i data-lucide="clock-alert" class="h-4 w-4"></i>
+                  </span>
+                </div>
+                <div class="mt-1.5 flex items-baseline gap-2">
+                  <span id="metric-downtime" class="text-2xl sm:text-[28px] font-extrabold tracking-tight text-light-text dark:text-dark-text tabular-nums">— jam</span>
+                </div>
+                <div id="metric-downtime-delta" class="mt-1.5 flex items-center gap-1 text-xs font-semibold text-deloitte-orange tabular-nums">
+                  <i data-lucide="alert-triangle" class="h-3.5 w-3.5"></i>
+                  <span>—</span>
+                </div>
+              </div>
+
+              <!-- Metric 3: Active Devices -->
+              <div class="pt-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-medium text-light-muted dark:text-dark-muted">Active Devices</span>
+                  <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-black/5 dark:bg-white/10 text-light-text dark:text-dark-text">
+                    <i data-lucide="cpu" class="h-4 w-4"></i>
+                  </span>
+                </div>
+                <div class="mt-1.5 flex items-baseline gap-2">
+                  <span id="metric-active-devices" class="text-2xl sm:text-[28px] font-extrabold tracking-tight text-light-text dark:text-dark-text tabular-nums">—</span>
+                  <span id="metric-device-sub" class="text-xs font-medium text-light-muted dark:text-dark-muted">unit sensor</span>
+                </div>
+                <div id="metric-devices-delta" class="mt-1.5 flex items-center gap-1 text-xs font-semibold text-deloitte-green tabular-nums">
+                  <i data-lucide="check-circle-2" class="h-3.5 w-3.5"></i>
+                  <span>—</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- WIDGET 3: Top Factory Health / Status Card (Kanan Atas) -->
+            <div class="bento-card flex flex-col justify-between p-5 sm:p-6 xl:col-span-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h2 class="text-sm font-bold text-light-text dark:text-dark-text">Factory Spotlight</h2>
+                  <p class="text-[11px] text-light-muted dark:text-dark-muted">Best &amp; Critical Performance</p>
+                </div>
+                <div class="inline-flex rounded-lg border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg p-0.5 text-[11px] font-semibold">
+                  <button id="spotlight-btn-worst" onclick="setSpotlightMode('worst')" class="rounded-md bg-white dark:bg-dark-card px-2 py-0.5 text-deloitte-orange shadow-xs transition">Worst</button>
+                  <button id="spotlight-btn-best" onclick="setSpotlightMode('best')" class="rounded-md px-2 py-0.5 text-light-muted dark:text-dark-muted transition">Best</button>
+                </div>
+              </div>
+
+              <!-- Visual Dark Deloitte Green Gradient Card -->
+              <div id="spotlight-card" class="deloitte-hero-card mt-3.5 rounded-2xl p-4 text-white shadow-lg">
+                <div class="relative z-10 flex items-start justify-between gap-2">
+                  <div>
+                    <span id="spotlight-badge" class="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-deloitte-green backdrop-blur-xs">
+                      <span class="h-1.5 w-1.5 rounded-full bg-deloitte-orange"></span>
+                      Needs Attention
+                    </span>
+                    <h3 id="spotlight-factory-name" class="mt-2.5 text-base font-extrabold tracking-tight leading-snug">—</h3>
+                    <p id="spotlight-location" class="text-[11px] text-white/70 capitalize">—</p>
+                  </div>
+                  <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-deloitte-green backdrop-blur-xs">
+                    <i data-lucide="factory" class="h-5 w-5"></i>
+                  </div>
+                </div>
+
+                <div class="relative z-10 mt-5 flex items-end justify-between border-t border-white/15 pt-3">
+                  <div>
+                    <p class="text-[10px] uppercase tracking-wider text-white/60">Health Uptime</p>
+                    <p id="spotlight-uptime" class="text-xl font-extrabold text-deloitte-green tabular-nums">—%</p>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-[10px] uppercase tracking-wider text-white/60">Downtime</p>
+                    <p id="spotlight-downtime" class="font-mono text-sm font-bold text-white tabular-nums">— jam</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Actions Row (Filter Unhealthy, Export CSV, Reset Filter) -->
+              <div class="mt-4">
+                <p class="mb-2 text-[11px] font-semibold text-light-muted dark:text-dark-muted">Quick Actions</p>
+                <div class="grid grid-cols-3 gap-2">
+                  <button id="qa-unhealthy-btn" onclick="toggleUnhealthyOnly()" class="group flex flex-col items-center justify-center gap-1.5 rounded-xl border border-light-border dark:border-dark-border bg-light-bg/70 dark:bg-dark-bg px-2 py-2.5 text-[11px] font-semibold text-light-text dark:text-dark-text hover:border-deloitte-orange hover:text-deloitte-orange transition">
+                    <i data-lucide="shield-alert" class="h-4 w-4 text-deloitte-orange"></i>
+                    <span class="truncate">Unhealthy</span>
+                  </button>
+
+                  <button onclick="exportFilteredCSV()" class="group flex flex-col items-center justify-center gap-1.5 rounded-xl border border-light-border dark:border-dark-border bg-light-bg/70 dark:bg-dark-bg px-2 py-2.5 text-[11px] font-semibold text-light-text dark:text-dark-text hover:border-deloitte-green hover:text-deloitte-greenDark dark:hover:text-deloitte-green transition">
+                    <i data-lucide="download" class="h-4 w-4 text-deloitte-green"></i>
+                    <span class="truncate">Export CSV</span>
+                  </button>
+
+                  <button onclick="resetFilters()" class="group flex flex-col items-center justify-center gap-1.5 rounded-xl border border-light-border dark:border-dark-border bg-light-bg/70 dark:bg-dark-bg px-2 py-2.5 text-[11px] font-semibold text-light-text dark:text-dark-text hover:border-deloitte-green transition">
+                    <i data-lucide="rotate-ccw" class="h-4 w-4 text-light-muted dark:text-dark-muted group-hover:text-deloitte-green"></i>
+                    <span class="truncate">Reset</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROW 2: Thermal Limit Bar (6) | Quick Insight Banner (6) -->
+          <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+
+            <!-- WIDGET 4: System Uptime / Thermal Limit Bar (Tengah Kiri) -->
+            <div class="bento-card flex flex-col justify-between p-5 sm:p-6 lg:col-span-6">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h2 class="text-sm font-bold text-light-text dark:text-dark-text">Thermal Operational Limit</h2>
+                  <p id="thermal-limit-sub" class="mt-0.5 text-xs text-light-muted dark:text-dark-muted">Suhu rata-rata mesin terhadap batas aman operasional</p>
+                </div>
+                <button onclick="cycleThermalLimit()" class="inline-flex items-center gap-1.5 rounded-lg border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg px-2.5 py-1.5 text-[11px] font-semibold text-light-muted dark:text-dark-muted hover:border-deloitte-green hover:text-light-text dark:hover:text-white transition" title="Ubah batas suhu operasional aman (28°C / 30°C / 32°C)">
+                  <i data-lucide="sliders-horizontal" class="h-3.5 w-3.5"></i>
+                  <span>Batas: <strong id="thermal-limit-val" class="text-light-text dark:text-dark-text tabular-nums">30°C</strong></span>
+                </button>
+              </div>
+
+              <div class="mt-4">
+                <div class="relative h-5 w-full overflow-hidden rounded-full bg-light-bg dark:bg-dark-border p-0.5">
+                  <div id="thermal-progress-bar" class="h-full rounded-full bg-deloitte-green bar-stripe transition-all duration-500" style="width: 83%;"></div>
+                </div>
+                <div class="mt-2.5 flex items-center justify-between text-xs font-semibold tabular-nums">
+                  <div class="flex items-center gap-2">
+                    <span id="thermal-bar-avg" class="text-light-text dark:text-dark-text">25.0°C avg</span>
+                    <span id="thermal-bar-peak" class="rounded-md bg-light-bg dark:bg-dark-bg px-2 py-0.5 text-[11px] font-medium text-light-muted dark:text-dark-muted">Peak: 27.0°C</span>
+                  </div>
+                  <span id="thermal-bar-max" class="text-light-muted dark:text-dark-muted">Limit 30.0°C</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- WIDGET 5: Quick Insight Banner (Tengah Kanan) -->
+            <div class="bento-card relative flex items-center justify-between gap-4 overflow-hidden p-5 sm:p-6 lg:col-span-6">
+              <div class="relative z-10 min-w-0 flex-1">
+                <div class="inline-flex items-center gap-1.5 rounded-full bg-deloitte-green/15 px-2.5 py-0.5 text-[11px] font-bold text-deloitte-greenDark dark:text-deloitte-green">
+                  <i data-lucide="sparkles" class="h-3 w-3"></i>
+                  <span>Automated Telemetry Insight</span>
+                </div>
+                <p id="quick-insight-text" class="mt-2 text-xs sm:text-[13px] font-medium leading-relaxed text-light-text dark:text-dark-text">
+                  Menganalisis distribusi anomali dan kesehatan mesin secara real-time...
+                </p>
+                <button id="quick-insight-cta" onclick="focusHotspotFromInsight()" class="mt-2.5 inline-flex items-center gap-1 text-xs font-bold text-deloitte-greenDark dark:text-deloitte-green hover:underline">
+                  <span>Inspeksi Hotspot</span>
+                  <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
+                </button>
+              </div>
+
+              <!-- Decorative Stepped Deloitte Blocks (inspired by reference banner) -->
+              <div class="hidden sm:grid shrink-0 grid-cols-4 gap-1 self-end opacity-90" aria-hidden="true">
+                <div class="flex flex-col justify-end gap-1">
+                  <span class="h-4 w-4 rounded-sm bg-deloitte-green/20"></span>
+                </div>
+                <div class="flex flex-col justify-end gap-1">
+                  <span class="h-4 w-4 rounded-sm bg-deloitte-green/35"></span>
+                  <span class="h-4 w-4 rounded-sm bg-deloitte-green/50"></span>
+                </div>
+                <div class="flex flex-col justify-end gap-1">
+                  <span class="h-4 w-4 rounded-sm bg-deloitte-orange/75"></span>
+                  <span class="h-4 w-4 rounded-sm bg-deloitte-amber/65"></span>
+                  <span class="h-4 w-4 rounded-sm bg-deloitte-green/60"></span>
+                </div>
+                <div class="flex flex-col justify-end gap-1">
+                  <span class="h-4 w-4 rounded-sm bg-deloitte-green"></span>
+                  <span class="h-4 w-4 rounded-sm bg-deloitte-greenMid"></span>
+                  <span class="h-4 w-4 rounded-sm bg-deloitte-greenDark"></span>
+                  <span class="h-4 w-4 rounded-sm bg-deloitte-green/75"></span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ROW 3: Device Type Breakdown (3) | Thermal Health Gauge (3) | Factory/Section Tracker (3) | Anomaly & Event Logs (3) -->
+          <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
+
+            <!-- WIDGET 6: Device Type Breakdown (Kiri Bawah) -->
+            <div class="bento-card flex flex-col justify-between p-5 xl:col-span-3">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h2 class="text-sm font-bold text-light-text dark:text-dark-text">Device Breakdown</h2>
+                    <p id="device-breakdown-sub" class="text-[11px] text-light-muted dark:text-dark-muted">Distribusi downtime per tipe</p>
+                  </div>
+                  <div class="inline-flex rounded-lg border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg p-0.5 text-[10px] font-semibold">
+                    <button id="dt-mode-downtime" onclick="setDeviceBreakdownMode('downtime')" class="rounded-md bg-white dark:bg-dark-card px-2 py-0.5 text-light-text dark:text-dark-text shadow-xs">Downtime</button>
+                    <button id="dt-mode-load" onclick="setDeviceBreakdownMode('load')" class="rounded-md px-2 py-0.5 text-light-muted dark:text-dark-muted">Load</button>
+                  </div>
+                </div>
+
+                <div class="mt-3 flex items-baseline gap-2">
+                  <span id="device-breakdown-headline" class="text-2xl font-extrabold tracking-tight text-light-text dark:text-dark-text tabular-nums">—</span>
+                  <span id="device-breakdown-unit" class="text-xs font-medium text-light-muted dark:text-dark-muted">insiden unhealthy</span>
+                </div>
+
+                <!-- Segmented Horizontal Stacked Bar -->
+                <div id="device-stacked-bar" class="mt-3 flex h-5 w-full gap-1 overflow-hidden rounded-lg"></div>
+              </div>
+
+              <!-- Device Type Percentage List -->
+              <div id="device-breakdown-list" class="mt-4 space-y-2 max-h-[205px] overflow-y-auto pr-1"></div>
+            </div>
+
+            <!-- WIDGET 7: Thermal Stability / Health Gauge (Tengah Bawah) -->
+            <div class="bento-card flex flex-col justify-between p-5 xl:col-span-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h2 class="text-sm font-bold text-light-text dark:text-dark-text">Equipment Health</h2>
+                  <p id="gauge-subtitle" class="text-[11px] text-light-muted dark:text-dark-muted">Overall Equipment Health</p>
+                </div>
+                <div class="inline-flex rounded-lg border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg p-0.5 text-[10px] font-semibold">
+                  <button id="gauge-mode-health" onclick="setGaugeMode('health')" class="rounded-md bg-white dark:bg-dark-card px-2 py-0.5 text-light-text dark:text-dark-text shadow-xs">Health</button>
+                  <button id="gauge-mode-thermal" onclick="setGaugeMode('thermal')" class="rounded-md px-2 py-0.5 text-light-muted dark:text-dark-muted">Thermal</button>
+                </div>
+              </div>
+
+              <!-- Gauge Top Metric -->
+              <div class="mt-2 flex items-baseline justify-between">
+                <span id="gauge-top-kpi" class="text-xl font-extrabold text-light-text dark:text-dark-text tabular-nums">—</span>
+                <span id="gauge-status-pill" class="inline-flex items-center gap-1 rounded-full bg-deloitte-green/15 px-2 py-0.5 text-[10px] font-bold text-deloitte-greenDark dark:text-deloitte-green">Stabil</span>
+              </div>
+
+              <!-- ECharts Semi-Circle Gauge -->
+              <div id="chart-health-gauge" class="h-[185px] w-full"></div>
+
+              <p id="gauge-footer" class="text-center text-[11px] leading-relaxed text-light-muted dark:text-dark-muted">
+                Dihitung dari telemetri mesin aktif dan stabilitas termal Z-Score.
+              </p>
+            </div>
+
+            <!-- WIDGET 8: Factory / Section Health Tracker (Tengah Bawah Kanan) -->
+            <div class="bento-card flex flex-col justify-between p-5 xl:col-span-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h2 class="text-sm font-bold text-light-text dark:text-dark-text">Health Tracker</h2>
+                  <p class="text-[11px] text-light-muted dark:text-dark-muted">Uptime per unit lokasi</p>
+                </div>
+                <div class="inline-flex rounded-lg border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg p-0.5 text-[10px] font-semibold">
+                  <button id="tracker-mode-factory" onclick="setTrackerMode('factory')" class="rounded-md bg-white dark:bg-dark-card px-2 py-0.5 text-light-text dark:text-dark-text shadow-xs">Factory</button>
+                  <button id="tracker-mode-section" onclick="setTrackerMode('section')" class="rounded-md px-2 py-0.5 text-light-muted dark:text-dark-muted">Section</button>
+                </div>
+              </div>
+
+              <!-- Tracker Bars List -->
+              <div id="health-tracker-list" class="mt-4 flex-1 space-y-3.5 overflow-y-auto max-h-[268px] pr-1"></div>
+            </div>
+
+            <!-- WIDGET 9: Anomaly & Event Logs (Kanan Bawah) -->
+            <div class="bento-card flex flex-col justify-between p-5 xl:col-span-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h2 class="text-sm font-bold text-light-text dark:text-dark-text">Anomaly &amp; Event Logs</h2>
+                  <p id="logs-widget-count" class="text-[11px] text-light-muted dark:text-dark-muted tabular-nums">0 kejadian terdeteksi</p>
+                </div>
+                <div class="inline-flex rounded-lg border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg p-0.5 text-[10px] font-semibold">
+                  <button id="log-filter-all" onclick="setLogWidgetFilter('all')" class="rounded-md bg-white dark:bg-dark-card px-2 py-0.5 text-light-text dark:text-dark-text shadow-xs">All</button>
+                  <button id="log-filter-unhealthy" onclick="setLogWidgetFilter('unhealthy')" class="rounded-md px-2 py-0.5 text-light-muted dark:text-dark-muted">Down</button>
+                  <button id="log-filter-zscore" onclick="setLogWidgetFilter('zscore')" class="rounded-md px-2 py-0.5 text-light-muted dark:text-dark-muted">Z&gt;2</button>
+                </div>
+              </div>
+
+              <!-- Scrollable Alert Items -->
+              <div id="anomaly-logs-list" class="mt-3.5 flex-1 space-y-2 overflow-y-auto max-h-[255px] pr-1"></div>
+
+              <button onclick="switchView('logs')" class="mt-3 flex w-full items-center justify-center gap-1 rounded-xl border border-light-border dark:border-dark-border py-1.5 text-[11px] font-semibold text-light-muted dark:text-dark-muted hover:border-deloitte-green hover:text-deloitte-greenDark dark:hover:text-deloitte-green transition">
+                <span>Buka Semua Machine Logs</span>
+                <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+              </button>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- VIEW 2: FACTORIES & SECTIONS DEEP DIVE                     -->
+        <!-- ========================================================== -->
+        <section id="view-factories" class="hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="text-xl font-extrabold tracking-tight text-light-text dark:text-dark-text">Factories &amp; Sections Matrix</h1>
+              <p class="text-xs text-light-muted dark:text-dark-muted">Perbandingan uptime, downtime (jam), dan distribusi anomali lintas pabrik dan section</p>
+            </div>
+            <button onclick="switchView('overview')" class="inline-flex items-center gap-1.5 rounded-xl border border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card px-3.5 py-2 text-xs font-semibold text-light-text dark:text-dark-text hover:border-deloitte-green transition">
+              <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
+              <span>Kembali ke Overview</span>
+            </button>
+          </div>
+
+          <!-- Factory Summary Cards -->
+          <div id="factories-cards-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"></div>
+
+          <!-- Heatmap + Factory vs DeviceType Bar -->
+          <div class="grid grid-cols-1 gap-5 xl:grid-cols-12">
+            <div class="bento-card p-5 sm:p-6 xl:col-span-6">
+              <div class="mb-3 flex items-center justify-between">
+                <div>
+                  <h2 class="text-sm font-bold text-light-text dark:text-dark-text">Factory × Section Downtime Heatmap</h2>
+                  <p class="text-[11px] text-light-muted dark:text-dark-muted">Jumlah insiden unhealthy per kombinasi pabrik &amp; section (× 10 menit)</p>
+                </div>
+              </div>
+              <div id="chart-factory-heatmap" class="h-[320px] w-full"></div>
+            </div>
+
+            <div class="bento-card p-5 sm:p-6 xl:col-span-6">
+              <div class="mb-3 flex items-center justify-between">
+                <div>
+                  <h2 class="text-sm font-bold text-light-text dark:text-dark-text">Downtime per Factory &amp; Device Type</h2>
+                  <p class="text-[11px] text-light-muted dark:text-dark-muted">Total durasi downtime (jam) berdasarkan tipe mesin di tiap pabrik</p>
+                </div>
+              </div>
+              <div id="chart-factory-devicetype" class="h-[320px] w-full"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- VIEW 3: ANOMALY DETECTION (Z-SCORE ENGINE)                 -->
+        <!-- ========================================================== -->
+        <section id="view-anomalies" class="hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="text-xl font-extrabold tracking-tight text-light-text dark:text-dark-text">Z-Score Thermal Anomaly Detection</h1>
+              <p class="text-xs text-light-muted dark:text-dark-muted">Deteksi otomatis anomali suhu (mean &amp; standar deviasi per deviceType) meskipun status mesin masih healthy</p>
+            </div>
+            <!-- Z-Score Sensitivity Control -->
+            <div class="flex items-center gap-3 rounded-2xl border border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card px-4 py-2">
+              <label for="zscore-threshold-slider" class="text-xs font-semibold text-light-muted dark:text-dark-muted">Ambang Z-Score:</label>
+              <input id="zscore-threshold-slider" type="range" min="1.2" max="3.0" step="0.1" value="2.0" oninput="onZThresholdChange(this.value)" class="h-1.5 w-28 cursor-pointer accent-deloitte-green" />
+              <span id="zscore-threshold-label" class="rounded-lg bg-deloitte-green/15 px-2 py-0.5 font-mono text-xs font-bold text-deloitte-greenDark dark:text-deloitte-green tabular-nums">|Z| &gt; 2.0σ</span>
+            </div>
+          </div>
+
+          <!-- Z-Score KPIs -->
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div class="bento-card p-5">
+              <span class="text-xs font-medium text-light-muted dark:text-dark-muted">Thermal Anomalies (|Z| &gt; <span class="z-thr-text">2.0</span>)</span>
+              <p id="anom-kpi-thermal" class="mt-2 text-2xl font-extrabold text-deloitte-amber tabular-nums">0</p>
+              <p id="anom-kpi-thermal-sub" class="mt-1 text-[11px] text-light-muted dark:text-dark-muted">Termasuk anomali pada mesin healthy</p>
+            </div>
+            <div class="bento-card p-5">
+              <span class="text-xs font-medium text-light-muted dark:text-dark-muted">Unhealthy Machine Events</span>
+              <p id="anom-kpi-unhealthy" class="mt-2 text-2xl font-extrabold text-deloitte-orange tabular-nums">0</p>
+              <p id="anom-kpi-unhealthy-sub" class="mt-1 text-[11px] text-light-muted dark:text-dark-muted">Total downtime tercatat</p>
+            </div>
+            <div class="bento-card p-5">
+              <span class="text-xs font-medium text-light-muted dark:text-dark-muted">Peak Absolute Z-Score</span>
+              <p id="anom-kpi-maxz" class="mt-2 text-2xl font-extrabold text-light-text dark:text-dark-text font-mono tabular-nums">0.00σ</p>
+              <p id="anom-kpi-maxz-sub" class="mt-1 text-[11px] text-light-muted dark:text-dark-muted">Deviasi suhu tertinggi di filter aktif</p>
+            </div>
+            <div class="bento-card p-5">
+              <span class="text-xs font-medium text-light-muted dark:text-dark-muted">Hidden Thermal Risk (Healthy + Z-Alert)</span>
+              <p id="anom-kpi-hidden" class="mt-2 text-2xl font-extrabold text-deloitte-green tabular-nums">0</p>
+              <p class="mt-1 text-[11px] text-light-muted dark:text-dark-muted">Early-warning sebelum mesin down</p>
+            </div>
+          </div>
+
+          <!-- Chart + Stats Table -->
+          <div class="grid grid-cols-1 gap-5 xl:grid-cols-12">
+            <div class="bento-card p-5 sm:p-6 xl:col-span-7">
+              <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-sm font-bold text-light-text dark:text-dark-text">Z-Score Envelope &amp; Thermal Dispersion per Device Type</h2>
+                  <p class="text-[11px] text-light-muted dark:text-dark-muted">Menampilkan mean, rentang min–max, serta titik deviasi Z-Score tertinggi tiap tipe mesin</p>
+                </div>
+              </div>
+              <div id="chart-zscore-analysis" class="h-[330px] w-full"></div>
+            </div>
+
+            <div class="bento-card flex flex-col p-5 sm:p-6 xl:col-span-5">
+              <h2 class="text-sm font-bold text-light-text dark:text-dark-text">Baseline Statistik per Device Type</h2>
+              <p class="text-[11px] text-light-muted dark:text-dark-muted">Mean (μ) &amp; Std Dev (σ) dihitung client-side per tipe mesin</p>
+              <div class="mt-3 flex-1 overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                  <thead>
+                    <tr class="border-b border-light-border dark:border-dark-border text-[11px] text-light-muted dark:text-dark-muted">
+                      <th class="py-2 pr-2 font-semibold">Device Type</th>
+                      <th class="py-2 px-2 font-semibold text-right">Mean μ</th>
+                      <th class="py-2 px-2 font-semibold text-right">Std σ</th>
+                      <th class="py-2 px-2 font-semibold text-right">Max |Z|</th>
+                      <th class="py-2 pl-2 font-semibold text-right">Alerts</th>
+                    </tr>
+                  </thead>
+                  <tbody id="zscore-stats-tbody" class="divide-y divide-light-border/70 dark:divide-dark-border/70 font-mono tabular-nums"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- VIEW 4: MACHINE LOGS EXPLORER                              -->
+        <!-- ========================================================== -->
+        <section id="view-logs" class="hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="text-xl font-extrabold tracking-tight text-light-text dark:text-dark-text">Machine Telemetry Logs</h1>
+              <p id="logs-table-subtitle" class="text-xs text-light-muted dark:text-dark-muted">Menjelajahi log telemetri dengan deteksi status &amp; Z-Score</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="logs-status-select" onchange="onLogsFilterChange()" class="filter-select h-9 rounded-xl border border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card pl-3 text-xs font-semibold text-light-text dark:text-dark-text">
+                <option value="alerts">Unhealthy &amp; Z-Score Alerts</option>
+                <option value="unhealthy">Unhealthy Only</option>
+                <option value="zscore">Z-Score Anomaly Only</option>
+                <option value="all">Semua Telemetri</option>
+              </select>
+              <select id="logs-sort-select" onchange="onLogsFilterChange()" class="filter-select h-9 rounded-xl border border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card pl-3 text-xs font-semibold text-light-text dark:text-dark-text">
+                <option value="time-desc">Terbaru</option>
+                <option value="z-desc">Z-Score Tertinggi</option>
+                <option value="temp-desc">Suhu Tertinggi</option>
+                <option value="temp-asc">Suhu Terendah</option>
+              </select>
+              <button onclick="exportFilteredCSV()" class="inline-flex h-9 items-center gap-1.5 rounded-xl bg-deloitte-green px-3.5 text-xs font-bold text-black hover:bg-deloitte-greenMid transition">
+                <i data-lucide="download" class="h-3.5 w-3.5"></i>
+                <span>Export CSV</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bento-card overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-light-bg/80 dark:bg-dark-bg/80 border-b border-light-border dark:border-dark-border text-[11px] uppercase tracking-wider text-light-muted dark:text-dark-muted">
+                  <tr>
+                    <th class="px-4 py-3 font-semibold">Timestamp (UTC)</th>
+                    <th class="px-4 py-3 font-semibold">Device ID</th>
+                    <th class="px-4 py-3 font-semibold">Device Type</th>
+                    <th class="px-4 py-3 font-semibold">Factory / Section</th>
+                    <th class="px-4 py-3 font-semibold text-right">Temp (°C)</th>
+                    <th class="px-4 py-3 font-semibold text-right">Z-Score</th>
+                    <th class="px-4 py-3 font-semibold">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="full-logs-tbody" class="divide-y divide-light-border dark:divide-dark-border"></tbody>
+              </table>
+            </div>
+
+            <!-- Pagination Footer -->
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-light-border dark:border-dark-border px-4 py-3 text-xs text-light-muted dark:text-dark-muted">
+              <span id="logs-pagination-info" class="tabular-nums">Menampilkan 0 - 0 dari 0 baris</span>
+              <div class="flex items-center gap-1.5">
+                <button id="logs-prev-btn" onclick="changeLogsPage(-1)" class="rounded-lg border border-light-border dark:border-dark-border px-3 py-1.5 font-semibold text-light-text dark:text-dark-text hover:border-deloitte-green disabled:opacity-40">Prev</button>
+                <span id="logs-page-num" class="px-2 font-mono font-semibold text-light-text dark:text-dark-text tabular-nums">1 / 1</span>
+                <button id="logs-next-btn" onclick="changeLogsPage(1)" class="rounded-lg border border-light-border dark:border-dark-border px-3 py-1.5 font-semibold text-light-text dark:text-dark-text hover:border-deloitte-green disabled:opacity-40">Next</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== DEVICE DETAIL MODAL ==================== -->
+  <div id="device-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4" onclick="if (event.target === this) closeDeviceModal()">
+    <div class="w-full max-w-2xl rounded-3xl border border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="modal-device-type" class="rounded-full bg-deloitte-green/15 px-2.5 py-0.5 text-[11px] font-bold text-deloitte-greenDark dark:text-deloitte-green">—</span>
+            <span id="modal-device-location" class="text-xs text-light-muted dark:text-dark-muted capitalize">—</span>
+          </div>
+          <h3 id="modal-device-id" class="mt-1.5 truncate font-mono text-sm sm:text-base font-bold text-light-text dark:text-dark-text">—</h3>
+        </div>
+        <button onclick="closeDeviceModal()" class="rounded-xl p-1.5 text-light-muted hover:bg-light-bg dark:text-dark-muted dark:hover:bg-dark-border transition" aria-label="Tutup modal">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+
+      <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div class="rounded-2xl bg-light-bg dark:bg-dark-bg p-3">
+          <p class="text-[11px] text-light-muted dark:text-dark-muted">Health Uptime</p>
+          <p id="modal-uptime" class="mt-0.5 text-lg font-extrabold text-deloitte-green tabular-nums">—%</p>
+        </div>
+        <div class="rounded-2xl bg-light-bg dark:bg-dark-bg p-3">
+          <p class="text-[11px] text-light-muted dark:text-dark-muted">Downtime</p>
+          <p id="modal-downtime" class="mt-0.5 text-lg font-extrabold text-deloitte-orange tabular-nums">— jam</p>
+        </div>
+        <div class="rounded-2xl bg-light-bg dark:bg-dark-bg p-3">
+          <p class="text-[11px] text-light-muted dark:text-dark-muted">Avg Temp</p>
+          <p id="modal-avg-temp" class="mt-0.5 text-lg font-extrabold text-light-text dark:text-dark-text tabular-nums">—°C</p>
+        </div>
+        <div class="rounded-2xl bg-light-bg dark:bg-dark-bg p-3">
+          <p class="text-[11px] text-light-muted dark:text-dark-muted">Max |Z-Score|</p>
+          <p id="modal-max-z" class="mt-0.5 font-mono text-lg font-extrabold text-deloitte-amber tabular-nums">—σ</p>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <p class="mb-1 text-xs font-semibold text-light-muted dark:text-dark-muted">Riwayat Suhu &amp; Kejadian Unhealthy (Sampel Kronologis)</p>
+        <div id="chart-modal-device" class="h-[220px] w-full"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CLIENT-SIDE ANALYTICS ENGINE ==================== -->
+  <script>
+    'use strict';
+
+    // =========================================================================
+    // 1. GLOBAL APPLICATION STATE
+    // =========================================================================
+    const DELOITTE = {
+      green: '#86BC25',
+      greenMid: '#43B02A',
+      greenDark: '#26890D',
+      orange: '#E35205',
+      amber: '#ED8B00',
+      palette: ['#86BC25', '#43B02A', '#26890D', '#E35205', '#ED8B00', '#00A3E0', '#0076A8', '#62B5E5', '#75787B']
+    };
+
+    const DEVICE_ICONS = {
+      CNC: 'cog',
+      LaserCutter: 'zap',
+      HeavyDutyDrill: 'drill',
+      SpotWelder: 'flame',
+      LaserWelder: 'sparkles',
+      MetalPress: 'layers',
+      Furnace: 'thermometer-sun',
+      ConveyorBelt: 'move-horizontal',
+      AirWrench: 'wrench'
+    };
+
+    const state = {
+      rawRecords: [],         // Flattened & enriched telemetry rows
+      filteredRecords: [],    // Records matching current filters
+      typeStats: {},          // { deviceType: { count, mean, std, min, max } }
+      globalMinTs: 0,
+      globalMaxTs: 0,
+      sourceName: '',
+      isDemoData: false,
+
+      // Active View & Filters
+      activeView: 'overview',
+      filters: {
+        search: '',
+        factory: 'all',
+        section: 'all',
+        deviceType: 'all',
+        timeRange: 'all',
+        unhealthyOnly: false
+      },
+
+      // Widget Controls
+      mainChartMode: 'bar',          // 'bar' | 'area'
+      spotlightMode: 'worst',        // 'worst' | 'best'
+      deviceBreakdownMode: 'downtime', // 'downtime' | 'load'
+      gaugeMode: 'health',           // 'health' | 'thermal'
+      trackerMode: 'factory',        // 'factory' | 'section'
+      logWidgetFilter: 'all',        // 'all' | 'unhealthy' | 'zscore'
+      thermalLimit: 30,              // Safe ceiling °C (cycles 30 -> 28 -> 32)
+      zThreshold: 2.0,               // Default Z-Score > 2
+
+      // Insight Hotspot Reference
+      hotspot: { factory: null, section: null, deviceType: null },
+
+      // Logs Table Pagination
+      logsPage: 1,
+      logsPerPage: 40,
+      logsFilteredCache: []
+    };
+
+    // ECharts Registry (for seamless theme switching & resize)
+    const charts = {
+      mainOverview: null,
+      healthGauge: null,
+      factoryHeatmap: null,
+      factoryDeviceType: null,
+      zScoreAnalysis: null,
+      modalDevice: null
+    };
+
+    // =========================================================================
+    // 2. THEME MANAGEMENT (LIGHT & DARK MODE WITH FULL ECHARTS SYNC)
+    // =========================================================================
+    function isDarkMode() {
+      return document.documentElement.classList.contains('dark');
+    }
+
+    function getChartTheme() {
+      const dark = isDarkMode();
+      return {
+        dark,
+        text: dark ? '#FFFFFF' : '#000000',
+        muted: dark ? '#9EA3AB' : '#53565A',
+        border: dark ? '#262A30' : '#E2E4E8',
+        gridLine: dark ? '#22262C' : '#ECEEF2',
+        track: dark ? '#22262D' : '#EBEEF2',
+        cardBg: dark ? '#141619' : '#FFFFFF',
+        tooltipBg: dark ? 'rgba(20, 22, 25, 0.96)' : 'rgba(255, 255, 255, 0.97)',
+        tooltipBorder: dark ? '#2F353F' : '#E2E4E8',
+        tooltipText: dark ? '#FFFFFF' : '#000000'
+      };
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const nowDark = !html.classList.contains('dark');
+      html.classList.toggle('dark', nowDark);
+      localStorage.setItem('daikibo-theme', nowDark ? 'dark' : 'light');
+      rerenderActiveCharts();
+      showToast(nowDark ? 'Dark Mode aktif (Control Room)' : 'Light Mode aktif', 'info');
+    }
+
+    // =========================================================================
+    // 3. DATA LOADING, AUTO-FETCH & FALLBACK REALISTIC GENERATOR
+    // =========================================================================
+    function showLoading(title, sub, pct, phase) {
+      const el = document.getElementById('loading-overlay');
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      document.getElementById('loading-title').textContent = title;
+      document.getElementById('loading-sub').textContent = sub;
+      document.getElementById('loading-bar').style.width = `${Math.min(100, Math.max(5, pct))}%`;
+      document.getElementById('loading-pct').textContent = `${Math.round(pct)}%`;
+      if (phase) document.getElementById('loading-phase').textContent = phase;
+    }
+
+    function hideLoading() {
+      const el = document.getElementById('loading-overlay');
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    async function tryAutoLoadTelemetry() {
+      // If opened via file://, browsers restrict fetch(); immediately use fallback without console noise
+      if (window.location.protocol === 'file:') {
+        loadFallbackDemoData('Mode lokal file:// — klik "Upload JSON" atau drag & drop daikibo-telemetry-data.json');
+        return;
+      }
+
+      showLoading('Memuat Telemetri Daikibo...', 'Mengambil ./daikibo-telemetry-data.json', 10, 'Downloading JSON');
+      try {
+        const res = await fetch('./daikibo-telemetry-data.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const contentLength = Number(res.headers.get('Content-Length') || 0);
+        let text = '';
+
+        if (res.body && contentLength > 0) {
+          const reader = res.body.getReader();
+          const decoder = new TextDecoder('utf-8');
+          let received = 0;
+          const chunks = [];
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            chunks.push(decoder.decode(value, { stream: true }));
+            received += value.length;
+            const pct = 10 + (received / contentLength) * 60;
+            const mbDone = (received / (1024 * 1024)).toFixed(1);
+            const mbTotal = (contentLength / (1024 * 1024)).toFixed(1);
+            showLoading('Memuat Telemetri Daikibo...', `${mbDone} MB / ${mbTotal} MB diunduh`, pct, 'Streaming client-side');
+          }
+          chunks.push(decoder.decode());
+          text = chunks.join('');
+        } else {
+          showLoading('Memuat Telemetri Daikibo...', 'Mengunduh payload JSON...', 45, 'Downloading JSON');
+          text = await res.text();
+        }
+
+        showLoading('Memproses Analitik Telemetri...', 'Parsing JSON & menghitung Z-Score per deviceType', 80, 'Running Z-Score Engine');
+        await yieldFrame();
+        const parsed = JSON.parse(text);
+        ingestTelemetryData(parsed, 'daikibo-telemetry-data.json', false);
+        hideLoading();
+        showToast(`Berhasil memuat ${state.rawRecords.length.toLocaleString('id-ID')} baris dari daikibo-telemetry-data.json`, 'success');
+      } catch (err) {
+        hideLoading();
+        loadFallbackDemoData('File JSON lokal tidak terdeteksi — menampilkan simulasi Daikibo realistis');
+      }
+    }
+
+    function yieldFrame() {
+      return new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 16)));
+    }
+
+    // Seeded deterministic PRNG for realistic Daikibo fallback data
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function loadFallbackDemoData(reasonMsg) {
+      const rng = mulberry32(20260501);
+      const factories = [
+        { country: 'japan', city: 'tokyo', area: 'keiyō-industrial-zone', factory: 'daikibo-factory-meiyo' },
+        { country: 'japan', city: 'osaka', area: 'hanshin-industrial-region', factory: 'daikibo-factory-seiko' },
+        { country: 'germany', city: 'berlin', area: 'spandau-industrial-park', factory: 'daikibo-berlin' },
+        { country: 'china', city: 'shenzhen', area: 'nanshan-tech-zone', factory: 'daikibo-shenzhen' }
+      ];
+      const types = ['CNC', 'LaserCutter', 'HeavyDutyDrill', 'SpotWelder', 'LaserWelder', 'MetalPress', 'Furnace', 'ConveyorBelt', 'AirWrench'];
+      const sections = ['section-1', 'section-2', 'section-3', 'section-4'];
+
+      // Create 36 realistic Daikibo devices (4 factories x 9 deviceTypes)
+      const devices = [];
+      factories.forEach((loc, fi) => {
+        types.forEach((dt, ti) => {
+          // Place LaserWelder in Seiko section-4 and LaserCutter in Shenzhen section-3 like the real case
+          let sec = sections[(fi + ti) % 4];
+          if (loc.factory === 'daikibo-factory-seiko' && dt === 'LaserWelder') sec = 'section-4';
+          if (loc.factory === 'daikibo-shenzhen' && dt === 'LaserCutter') sec = 'section-3';
+          const hex = ((fi + 1) * 1000 + (ti + 1) * 77).toString(16).padStart(4, '0');
+          devices.push({
+            deviceID: `${hex}3161-2b3a-40a3-8604-bdc6532d${String(fi * 9 + ti).padStart(4, '0')}`,
+            deviceType: dt,
+            location: { ...loc, section: sec }
+          });
+        });
+      });
+
+      const startTs = Date.UTC(2021, 4, 1, 0, 0, 0);
+      const steps = 360; // 10 days x 36 samples/day (12,960 rows total — instantaneous & rich)
+      const stepMs = 40 * 60 * 1000;
+      const synthetic = [];
+
+      for (let s = 0; s < steps; s++) {
+        const ts = startTs + s * stepMs;
+        const dayIdx = Math.floor(s / 36);
+        for (let d = 0; d < devices.length; d++) {
+          const dev = devices[d];
+          // Normal operating temperature around 25°C ± 1.2°C
+          let temp = Math.round((25 + (rng() - 0.5) * 4) * 10) / 10;
+          let status = 'healthy';
+
+          // Mirror real Daikibo anomaly clusters (Seiko section-4 LaserWelder on Day 5, Shenzhen section-3 LaserCutter on Day 2)
+          if (dev.location.factory === 'daikibo-factory-seiko' && dev.deviceType === 'LaserWelder' && dayIdx === 4 && (s % 36) >= 6 && (s % 36) < 28) {
+            status = 'unhealthy';
+            temp = Math.round((27.5 + rng() * 3.8) * 10) / 10;
+          } else if (dev.location.factory === 'daikibo-shenzhen' && dev.deviceType === 'LaserCutter' && dayIdx === 1 && (s % 36) >= 10 && (s % 36) < 28) {
+            status = 'unhealthy';
+            temp = Math.round((27.2 + rng() * 3.4) * 10) / 10;
+          } else if (dev.location.factory === 'daikibo-factory-meiyo' && dev.deviceType === 'HeavyDutyDrill' && dayIdx === 0 && (s % 36) >= 12 && (s % 36) < 18) {
+            status = 'unhealthy';
+            temp = Math.round((26.8 + rng() * 2.5) * 10) / 10;
+          } else if (dev.location.factory === 'daikibo-berlin' && dev.deviceType === 'Furnace' && dayIdx === 6 && (s % 36) === 15) {
+            status = 'unhealthy';
+            temp = 29.6;
+          } else if (rng() < 0.0022) {
+            // Subtle thermal spike even while healthy -> demonstrates Z-Score > 2 detection!
+            temp = Math.round((29.2 + rng() * 2.6) * 10) / 10;
+          }
+
+          synthetic.push({
+            deviceID: dev.deviceID,
+            deviceType: dev.deviceType,
+            timestamp: ts,
+            location: dev.location,
+            data: { status, temperature: temp }
+          });
+        }
+      }
+
+      ingestTelemetryData(synthetic, 'daikibo-demo-fallback.json', true);
+      if (reasonMsg) showToast(reasonMsg, 'info');
+    }
+
+    // Handle Manual Upload or Drag & Drop
+    function triggerFileUpload() {
+      document.getElementById('json-file-input').click();
+    }
+
+    async function handleFileObject(file) {
+      if (!file) return;
+      if (!file.name.toLowerCase().endsWith('.json')) {
+        showToast('Format file harus .json (daikibo-telemetry-data.json)', 'error');
+        return;
+      }
+
+      showLoading('Membaca File JSON...', `${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`, 25, 'Reading local file');
+      await yieldFrame();
+
+      try {
+        const text = await file.text();
+        showLoading('Memproses Analitik...', 'Flattening & Z-Score Anomaly Engine', 72, 'Parsing telemetry JSON');
+        await yieldFrame();
+        const parsed = JSON.parse(text);
+        if (!Array.isArray(parsed) || parsed.length === 0) {
+          throw new Error('JSON harus berupa array objek telemetri yang tidak kosong.');
+        }
+        ingestTelemetryData(parsed, file.name, false);
+        hideLoading();
+        showToast(`Sukses memuat ${state.rawRecords.length.toLocaleString('id-ID')} rekaman dari ${file.name}`, 'success');
+      } catch (err) {
+        hideLoading();
+        showToast(`Gagal membaca JSON: ${err.message}`, 'error');
+      }
+    }
+
+    // =========================================================================
+    // 4. CLIENT-SIDE FLATTENING & Z-SCORE ANOMALY ENGINE
+    // =========================================================================
+    function ingestTelemetryData(jsonArray, fileName, isDemo) {
+      const n = jsonArray.length;
+      const flat = new Array(n);
+      const accum = {}; // deviceType -> { count, sum, sumSq, min, max }
+      let minTs = Infinity;
+      let maxTs = -Infinity;
+
+      // Pass 1: Flatten & accumulate per-deviceType stats
+      let validCount = 0;
+      for (let i = 0; i < n; i++) {
+        const r = jsonArray[i];
+        if (!r || !r.data || !r.location) continue;
+        const ts = Number(r.timestamp);
+        const temp = Number(r.data.temperature);
+        if (Number.isNaN(ts) || Number.isNaN(temp)) continue;
+
+        const dt = String(r.deviceType || 'Unknown');
+        const status = String(r.data.status || 'healthy').toLowerCase();
+        const country = String(r.location.country || 'unknown');
+        const city = String(r.location.city || 'unknown');
+        const area = String(r.location.area || '');
+        const factory = String(r.location.factory || 'unknown');
+        const section = String(r.location.section || 'unknown');
+        const deviceID = String(r.deviceID || `dev-${i}`);
+
+        if (ts < minTs) minTs = ts;
+        if (ts > maxTs) maxTs = ts;
+
+        let st = accum[dt];
+        if (!st) {
+          st = { count: 0, sum: 0, sumSq: 0, min: Infinity, max: -Infinity };
+          accum[dt] = st;
+        }
+        st.count++;
+        st.sum += temp;
+        st.sumSq += temp * temp;
+        if (temp < st.min) st.min = temp;
+        if (temp > st.max) st.max = temp;
+
+        // Precompute UTC day key YYYY-MM-DD efficiently
+        const dObj = new Date(ts);
+        const y = dObj.getUTCFullYear();
+        const m = String(dObj.getUTCMonth() + 1).padStart(2, '0');
+        const day = String(dObj.getUTCDate()).padStart(2, '0');
+        const hr = String(dObj.getUTCHours()).padStart(2, '0');
+
+        flat[validCount++] = {
+          deviceID,
+          deviceIDLower: deviceID.toLowerCase(),
+          deviceType: dt,
+          timestamp: ts,
+          dayKey: `${y}-${m}-${day}`,
+          hourKey: `${y}-${m}-${day} ${hr}:00`,
+          country,
+          city,
+          area,
+          factory,
+          factoryLower: factory.toLowerCase(),
+          section,
+          sectionLower: section.toLowerCase(),
+          isUnhealthy: status === 'unhealthy',
+          status,
+          temperature: temp,
+          zScore: 0
+        };
+      }
+      flat.length = validCount;
+
+      // Finalize Mean & Std Dev per deviceType
+      const typeStats = {};
+      for (const dt of Object.keys(accum)) {
+        const s = accum[dt];
+        const mean = s.sum / s.count;
+        const variance = Math.max(0, (s.sumSq / s.count) - (mean * mean));
+        const std = Math.sqrt(variance);
+        typeStats[dt] = { count: s.count, mean, std, min: s.min, max: s.max };
+      }
+
+      // Pass 2: Assign exact Z-Score per row
+      for (let i = 0; i < validCount; i++) {
+        const rec = flat[i];
+        const st = typeStats[rec.deviceType];
+        rec.zScore = st && st.std > 1e-9 ? (rec.temperature - st.mean) / st.std : 0;
+      }
+
+      state.rawRecords = flat;
+      state.typeStats = typeStats;
+      state.globalMinTs = minTs;
+      state.globalMaxTs = maxTs;
+      state.sourceName = fileName;
+      state.isDemoData = isDemo;
+
+      updateDatasetCard();
+      populateFilterDropdowns();
+      resetFilters(true);
+    }
+
+    function updateDatasetCard() {
+      document.getElementById('dataset-filename').textContent = state.sourceName;
+      document.getElementById('dataset-source-label').textContent = state.isDemoData ? 'Demo Fallback' : 'Live JSON';
+      document.getElementById('dataset-meta').textContent =
+        `${state.rawRecords.length.toLocaleString('id-ID')} rows • ${Object.keys(state.typeStats).length} device types`;
+      const dot = document.getElementById('dataset-status-dot');
+      dot.className = `h-2 w-2 rounded-full dot-pulse ${state.isDemoData ? 'bg-deloitte-amber' : 'bg-deloitte-green'}`;
+    }
+
+    function populateFilterDropdowns() {
+      // Group Factories by Country
+      const byCountry = new Map();
+      const sections = new Set();
+      const types = new Set();
+
+      for (let i = 0; i < state.rawRecords.length; i++) {
+        const r = state.rawRecords[i];
+        if (!byCountry.has(r.country)) byCountry.set(r.country, new Set());
+        byCountry.get(r.country).add(r.factory);
+        sections.add(r.section);
+        types.add(r.deviceType);
+      }
+
+      const fSel = document.getElementById('filter-factory');
+      fSel.innerHTML = '<option value="all">Semua Country / Factory</option>';
+      [...byCountry.keys()].sort().forEach(country => {
+        const grp = document.createElement('optgroup');
+        grp.label = capitalize(country);
+        const countryOpt = document.createElement('option');
+        countryOpt.value = `country:${country}`;
+        countryOpt.textContent = `Semua di ${capitalize(country)}`;
+        grp.appendChild(countryOpt);
+
+        [...byCountry.get(country)].sort().forEach(fac => {
+          const opt = document.createElement('option');
+          opt.value = fac;
+          opt.textContent = formatFactoryName(fac);
+          grp.appendChild(opt);
+        });
+        fSel.appendChild(grp);
+      });
+
+      const sSel = document.getElementById('filter-section');
+      sSel.innerHTML = '<option value="all">Semua Section</option>';
+      [...sections].sort().forEach(sec => {
+        const opt = document.createElement('option');
+        opt.value = sec;
+        opt.textContent = formatSectionName(sec);
+        sSel.appendChild(opt);
+      });
+
+      const tSel = document.getElementById('filter-device-type');
+      tSel.innerHTML = '<option value="all">Semua Device Type</option>';
+      [...types].sort().forEach(dt => {
+        const opt = document.createElement('option');
+        opt.value = dt;
+        opt.textContent = dt;
+        tSel.appendChild(opt);
+      });
+    }
+
+    // =========================================================================
+    // 5. FILTERING & REAL-TIME ANALYTICS AGGREGATION
+    // =========================================================================
+    function applyFiltersAndRender() {
+      const f = state.filters;
+      const q = f.search.trim().toLowerCase();
+      const isCountryFilter = f.factory.startsWith('country:');
+      const targetCountry = isCountryFilter ? f.factory.slice(8) : null;
+
+      let minTsCutoff = -Infinity;
+      if (f.timeRange === '7d') minTsCutoff = state.globalMaxTs - 7 * 86400000;
+      else if (f.timeRange === '3d') minTsCutoff = state.globalMaxTs - 3 * 86400000;
+      else if (f.timeRange === '24h') minTsCutoff = state.globalMaxTs - 86400000;
+
+      const out = [];
+      const src = state.rawRecords;
+      const zThr = state.zThreshold;
+
+      for (let i = 0; i < src.length; i++) {
+        const r = src[i];
+        if (r.timestamp < minTsCutoff) continue;
+        if (f.factory !== 'all') {
+          if (isCountryFilter) {
+            if (r.country !== targetCountry) continue;
+          } else if (r.factory !== f.factory) {
+            continue;
+          }
+        }
+        if (f.section !== 'all' && r.section !== f.section) continue;
+        if (f.deviceType !== 'all' && r.deviceType !== f.deviceType) continue;
+        if (f.unhealthyOnly && !r.isUnhealthy && Math.abs(r.zScore) <= zThr) continue;
+        if (q) {
+          if (
+            !r.deviceIDLower.includes(q) &&
+            !r.factoryLower.includes(q) &&
+            !r.sectionLower.includes(q) &&
+            !r.deviceType.toLowerCase().includes(q) &&
+            !r.city.toLowerCase().includes(q)
+          ) continue;
+        }
+        out.push(r);
+      }
+
+      state.filteredRecords = out;
+      updateActiveFilterIndicators();
+      const agg = computeAnalytics(out);
+      state.lastAgg = agg;
+
+      renderOverviewWidgets(agg);
+      if (state.activeView === 'factories') renderFactoriesView(agg);
+      if (state.activeView === 'anomalies') renderAnomaliesView(agg);
+      if (state.activeView === 'logs') renderLogsView();
+    }
+
+    function computeAnalytics(records) {
+      const total = records.length;
+      const zThr = state.zThreshold;
+      let unhealthyCount = 0;
+      let thermalAnomCount = 0;
+      let hiddenThermalRisk = 0;
+      let sumTemp = 0;
+      let minTemp = Infinity;
+      let maxTemp = -Infinity;
+      let maxAbsZ = 0;
+      let maxZRec = null;
+
+      // Split into first-half vs second-half chronologically for period delta indicators
+      let minT = Infinity;
+      let maxT = -Infinity;
+      for (let i = 0; i < total; i++) {
+        const ts = records[i].timestamp;
+        if (ts < minT) minT = ts;
+        if (ts > maxT) maxT = ts;
+      }
+      const midT = minT + (maxT - minT) / 2;
+      const useHourly = (maxT - minT) <= 36 * 3600000; // Hourly buckets when range <= 36 hours
+
+      let p1TempSum = 0, p1Count = 0, p1Unhealthy = 0;
+      let p2TempSum = 0, p2Count = 0, p2Unhealthy = 0;
+
+      const devicesSet = new Set();
+      const healthyDevicesSet = new Set();
+      const unhealthyDevicesSet = new Set();
+
+      const timeBuckets = new Map();
+      const byFactory = new Map();
+      const bySection = new Map();
+      const byDeviceType = new Map();
+      const byFactorySection = new Map();
+      const byFactoryDeviceType = new Map();
+      const alertLogs = [];
+
+      for (let i = 0; i < total; i++) {
+        const r = records[i];
+        const absZ = Math.abs(r.zScore);
+        const isZAnom = absZ > zThr;
+
+        sumTemp += r.temperature;
+        if (r.temperature < minTemp) minTemp = r.temperature;
+        if (r.temperature > maxTemp) maxTemp = r.temperature;
+        if (absZ > maxAbsZ) {
+          maxAbsZ = absZ;
+          maxZRec = r;
+        }
+
+        devicesSet.add(r.deviceID);
+        if (r.isUnhealthy) {
+          unhealthyCount++;
+          unhealthyDevicesSet.add(r.deviceID);
+        } else {
+          healthyDevicesSet.add(r.deviceID);
+        }
+        if (isZAnom) {
+          thermalAnomCount++;
+          if (!r.isUnhealthy) hiddenThermalRisk++;
+        }
+
+        if (r.isUnhealthy || isZAnom) {
+          alertLogs.push(r);
+        }
+
+        // Period deltas
+        if (r.timestamp < midT) {
+          p1Count++;
+          p1TempSum += r.temperature;
+          if (r.isUnhealthy) p1Unhealthy++;
+        } else {
+          p2Count++;
+          p2TempSum += r.temperature;
+          if (r.isUnhealthy) p2Unhealthy++;
+        }
+
+        // Time bucket
+        const tKey = useHourly ? r.hourKey : r.dayKey;
+        let tb = timeBuckets.get(tKey);
+        if (!tb) {
+          tb = { key: tKey, healthy: 0, unhealthy: 0, tempSum: 0, count: 0 };
+          timeBuckets.set(tKey, tb);
+        }
+        tb.count++;
+        tb.tempSum += r.temperature;
+        if (r.isUnhealthy) tb.unhealthy++;
+        else tb.healthy++;
+
+        // By Factory
+        let fac = byFactory.get(r.factory);
+        if (!fac) {
+          fac = {
+            name: r.factory, country: r.country, city: r.city, area: r.area,
+            total: 0, unhealthy: 0, zAnom: 0, tempSum: 0, devices: new Set()
+          };
+          byFactory.set(r.factory, fac);
+        }
+        fac.total++;
+        fac.tempSum += r.temperature;
+        fac.devices.add(r.deviceID);
+        if (r.isUnhealthy) fac.unhealthy++;
+        if (isZAnom) fac.zAnom++;
+
+        // By Section
+        let sec = bySection.get(r.section);
+        if (!sec) {
+          sec = { name: r.section, total: 0, unhealthy: 0, zAnom: 0, tempSum: 0, devices: new Set() };
+          bySection.set(r.section, sec);
+        }
+        sec.total++;
+        sec.tempSum += r.temperature;
+        sec.devices.add(r.deviceID);
+        if (r.isUnhealthy) sec.unhealthy++;
+        if (isZAnom) sec.zAnom++;
+
+        // By DeviceType
+        let dt = byDeviceType.get(r.deviceType);
+        if (!dt) {
+          dt = { name: r.deviceType, total: 0, unhealthy: 0, zAnom: 0, tempSum: 0, minT: Infinity, maxT: -Infinity, maxAbsZ: 0 };
+          byDeviceType.set(r.deviceType, dt);
+        }
+        dt.total++;
+        dt.tempSum += r.temperature;
+        if (r.temperature < dt.minT) dt.minT = r.temperature;
+        if (r.temperature > dt.maxT) dt.maxT = r.temperature;
+        if (absZ > dt.maxAbsZ) dt.maxAbsZ = absZ;
+        if (r.isUnhealthy) dt.unhealthy++;
+        if (isZAnom) dt.zAnom++;
+
+        // By Factory|Section (for hotspot insight & heatmap)
+        const fsKey = `${r.factory}|${r.section}`;
+        let fs = byFactorySection.get(fsKey);
+        if (!fs) {
+          fs = { factory: r.factory, section: r.section, total: 0, unhealthy: 0, zAnom: 0, types: {} };
+          byFactorySection.set(fsKey, fs);
+        }
+        fs.total++;
+        if (r.isUnhealthy) {
+          fs.unhealthy++;
+          fs.types[r.deviceType] = (fs.types[r.deviceType] || 0) + 1;
+        }
+        if (isZAnom) fs.zAnom++;
+
+        // By Factory|DeviceType
+        const fdKey = `${r.factory}|${r.deviceType}`;
+        let fd = byFactoryDeviceType.get(fdKey);
+        if (!fd) {
+          fd = { factory: r.factory, deviceType: r.deviceType, unhealthy: 0, total: 0 };
+          byFactoryDeviceType.set(fdKey, fd);
+        }
+        fd.total++;
+        if (r.isUnhealthy) fd.unhealthy++;
+      }
+
+      const healthyCount = total - unhealthyCount;
+      const healthPct = total > 0 ? (healthyCount / total) * 100 : 100;
+      const avgTemp = total > 0 ? sumTemp / total : 0;
+      const downtimeHours = (unhealthyCount * 10) / 60;
+
+      // Thermal Stability Score (0-100): combines headroom below thermal limit + low thermal anomaly ratio
+      const anomRatio = total > 0 ? thermalAnomCount / total : 0;
+      const tempMarginPenalty = Math.max(0, (avgTemp - (state.thermalLimit - 5)) * 4);
+      const thermalStabilityPct = total > 0
+        ? Math.max(0, Math.min(100, 100 - anomRatio * 200 - tempMarginPenalty))
+        : 100;
+
+      // Period Deltas
+      const p1AvgT = p1Count > 0 ? p1TempSum / p1Count : avgTemp;
+      const p2AvgT = p2Count > 0 ? p2TempSum / p2Count : avgTemp;
+      const tempDeltaPct = p1AvgT > 0 ? ((p2AvgT - p1AvgT) / p1AvgT) * 100 : 0;
+      const downtimeDeltaPct = p1Unhealthy > 0
+        ? ((p2Unhealthy - p1Unhealthy) / p1Unhealthy) * 100
+        : (p2Unhealthy > 0 ? 100 : 0);
+
+      // Sort time series
+      const timeSeries = [...timeBuckets.values()].sort((a, b) => a.key.localeCompare(b.key));
+
+      // Sort factories (enrich uptime & downtime)
+      const factories = [...byFactory.values()].map(x => ({
+        ...x,
+        deviceCount: x.devices.size,
+        uptimePct: x.total > 0 ? ((x.total - x.unhealthy) / x.total) * 100 : 100,
+        downtimeHrs: (x.unhealthy * 10) / 60,
+        avgTemp: x.total > 0 ? x.tempSum / x.total : 0
+      }));
+
+      const sections = [...bySection.values()].map(x => ({
+        ...x,
+        deviceCount: x.devices.size,
+        uptimePct: x.total > 0 ? ((x.total - x.unhealthy) / x.total) * 100 : 100,
+        downtimeHrs: (x.unhealthy * 10) / 60,
+        avgTemp: x.total > 0 ? x.tempSum / x.total : 0
+      }));
+
+      const deviceTypes = [...byDeviceType.values()].map(x => ({
+        ...x,
+        downtimeHrs: (x.unhealthy * 10) / 60,
+        avgTemp: x.total > 0 ? x.tempSum / x.total : 0,
+        uptimePct: x.total > 0 ? ((x.total - x.unhealthy) / x.total) * 100 : 100
+      }));
+
+      // Sort alerts newest first (keep efficient)
+      alertLogs.sort((a, b) => b.timestamp - a.timestamp);
+
+      return {
+        total,
+        healthyCount,
+        unhealthyCount,
+        thermalAnomCount,
+        hiddenThermalRisk,
+        healthPct,
+        thermalStabilityPct,
+        avgTemp,
+        minTemp: total > 0 ? minTemp : 0,
+        maxTemp: total > 0 ? maxTemp : 0,
+        downtimeHours,
+        maxAbsZ,
+        maxZRec,
+        tempDeltaPct,
+        downtimeDeltaPct,
+        activeDeviceCount: devicesSet.size,
+        healthyOnlyDeviceCount: devicesSet.size - unhealthyDevicesSet.size,
+        impactedDeviceCount: unhealthyDevicesSet.size,
+        useHourly,
+        timeSeries,
+        factories,
+        sections,
+        deviceTypes,
+        factorySections: [...byFactorySection.values()],
+        factoryDeviceTypes: [...byFactoryDeviceType.values()],
+        alertLogs
+      };
+    }
+
+    // =========================================================================
+    // 6. RENDER OVERVIEW BENTO WIDGETS (1 - 9)
+    // =========================================================================
+    function renderOverviewWidgets(agg) {
+      // Update Sidebar Anomaly Badge
+      document.getElementById('nav-anomaly-badge').textContent = (agg.unhealthyCount + agg.hiddenThermalRisk).toLocaleString('id-ID');
+
+      // --- WIDGET 1: Main Overview Card ---
+      document.getElementById('kpi-overall-health').textContent = `${agg.healthPct.toFixed(2)}%`;
+      document.getElementById('kpi-readings-subtitle').textContent =
+        `Overall Factory Health • ${agg.total.toLocaleString('id-ID')} pembacaan telemetri`;
+      document.getElementById('legend-healthy-count').textContent = agg.healthyCount.toLocaleString('id-ID');
+      document.getElementById('legend-unhealthy-count').textContent = agg.unhealthyCount.toLocaleString('id-ID');
+      document.getElementById('chart-granularity-label').textContent = agg.useHourly ? 'Hourly Aggregation' : 'Daily Aggregation';
+
+      const healthBadge = document.getElementById('kpi-health-badge');
+      if (agg.healthPct >= 99.5) {
+        healthBadge.className = 'inline-flex items-center gap-1 rounded-full bg-deloitte-green/15 px-2.5 py-0.5 text-xs font-bold text-deloitte-greenDark dark:text-deloitte-green';
+        healthBadge.innerHTML = '<i data-lucide="shield-check" class="h-3.5 w-3.5"></i><span>Optimal</span>';
+      } else if (agg.healthPct >= 97) {
+        healthBadge.className = 'inline-flex items-center gap-1 rounded-full bg-deloitte-amber/15 px-2.5 py-0.5 text-xs font-bold text-deloitte-amber';
+        healthBadge.innerHTML = '<i data-lucide="alert-circle" class="h-3.5 w-3.5"></i><span>Perlu Pantau</span>';
+      } else {
+        healthBadge.className = 'inline-flex items-center gap-1 rounded-full bg-deloitte-orange/15 px-2.5 py-0.5 text-xs font-bold text-deloitte-orange';
+        healthBadge.innerHTML = '<i data-lucide="shield-alert" class="h-3.5 w-3.5"></i><span>Kritis</span>';
+      }
+      renderMainOverviewChart(agg);
+
+      // --- WIDGET 2: Summary Metrics Panel ---
+      document.getElementById('metric-avg-temp').textContent = agg.total > 0 ? `${agg.avgTemp.toFixed(1)}°C` : '—';
+      const tempDeltaEl = document.getElementById('metric-temp-delta');
+      const tempSign = agg.tempDeltaPct >= 0 ? '+' : '';
+      const tempIsSafe = agg.avgTemp <= state.thermalLimit - 2;
+      tempDeltaEl.className = `mt-1.5 flex items-center gap-1 text-xs font-semibold tabular-nums ${tempIsSafe ? 'text-deloitte-green' : 'text-deloitte-orange'}`;
+      tempDeltaEl.innerHTML = `<i data-lucide="${agg.tempDeltaPct >= 0 ? 'trending-up' : 'trending-down'}" class="h-3.5 w-3.5"></i><span>${tempSign}${agg.tempDeltaPct.toFixed(2)}% vs periode awal</span>`;
+
+      document.getElementById('metric-downtime').textContent = `${agg.downtimeHours.toFixed(1)} jam`;
+      const dtDeltaEl = document.getElementById('metric-downtime-delta');
+      const dtSign = agg.downtimeDeltaPct >= 0 ? '+' : '';
+      dtDeltaEl.className = `mt-1.5 flex items-center gap-1 text-xs font-semibold tabular-nums ${agg.unhealthyCount > 0 ? 'text-deloitte-orange' : 'text-deloitte-green'}`;
+      dtDeltaEl.innerHTML = `<i data-lucide="${agg.unhealthyCount > 0 ? 'alert-triangle' : 'check-circle-2'}" class="h-3.5 w-3.5"></i><span>${agg.unhealthyCount.toLocaleString('id-ID')} baris × 10m (${dtSign}${Math.min(999, Math.round(agg.downtimeDeltaPct))}%)</span>`;
+
+      document.getElementById('metric-active-devices').textContent = agg.activeDeviceCount.toLocaleString('id-ID');
+      const cleanPct = agg.activeDeviceCount > 0 ? ((agg.healthyOnlyDeviceCount / agg.activeDeviceCount) * 100).toFixed(0) : 100;
+      const devDeltaEl = document.getElementById('metric-devices-delta');
+      devDeltaEl.className = `mt-1.5 flex items-center gap-1 text-xs font-semibold tabular-nums ${agg.impactedDeviceCount === 0 ? 'text-deloitte-green' : 'text-deloitte-amber'}`;
+      devDeltaEl.innerHTML = `<i data-lucide="activity" class="h-3.5 w-3.5"></i><span>${cleanPct}% bebas insiden (${agg.impactedDeviceCount} terdampak)</span>`;
+
+      // --- WIDGET 3: Top Factory Health / Status Card ---
+      renderSpotlightCard(agg);
+
+      // --- WIDGET 4: Thermal Operational Limit Bar ---
+      renderThermalLimitBar(agg);
+
+      // --- WIDGET 5: Quick Insight Banner ---
+      renderQuickInsightBanner(agg);
+
+      // --- WIDGET 6: Device Type Breakdown ---
+      renderDeviceBreakdown(agg);
+
+      // --- WIDGET 7: Thermal Stability / Health Gauge ---
+      renderHealthGauge(agg);
+
+      // --- WIDGET 8: Factory / Section Health Tracker ---
+      renderHealthTracker(agg);
+
+      // --- WIDGET 9: Anomaly & Event Logs ---
+      renderAnomalyLogsWidget(agg);
+
+      lucide.createIcons();
+    }
+
+    // --- WIDGET 1 CHART (Apache ECharts) ---
+    function renderMainOverviewChart(agg) {
+      const el = document.getElementById('chart-main-overview');
+      if (!charts.mainOverview) charts.mainOverview = echarts.init(el);
+      const t = getChartTheme();
+
+      const labels = agg.timeSeries.map(d => agg.useHourly ? d.key.slice(5) : formatShortDate(d.key));
+      const healthyData = agg.timeSeries.map(d => d.healthy);
+      const unhealthyRaw = agg.timeSeries.map(d => d.unhealthy);
+      const avgTempData = agg.timeSeries.map(d => d.count > 0 ? Number((d.tempSum / d.count).toFixed(2)) : null);
+
+      const maxHealthy = Math.max(10, ...healthyData);
+      const maxUnhealthy = Math.max(5, ...unhealthyRaw);
+
+      // Align zero baseline across dual Y-axes so Healthy rises UP (green) and Unhealthy drops DOWN (orange-red)
+      // just like the modern Bento reference, keeping even small unhealthy counts (1-48) crystal clear!
+      const isBar = state.mainChartMode === 'bar';
+
+      let option;
+      if (isBar) {
+        const y0Max = Math.ceil(maxHealthy * 1.12);
+        const y0Min = -Math.ceil(y0Max * 0.34);
+        const y1Min = -Math.ceil(maxUnhealthy * 1.25);
+        const y1Max = Math.ceil(Math.abs(y1Min) * (y0Max / Math.abs(y0Min)));
+
+        option = {
+          animationDuration: 450,
+          tooltip: {
+            trigger: 'axis',
+            axisPointer: { type: 'shadow', shadowStyle: { color: t.dark ? 'rgba(134,188,37,0.08)' : 'rgba(134,188,37,0.09)' } },
+            backgroundColor: t.tooltipBg,
+            borderColor: t.tooltipBorder,
+            borderWidth: 1,
+            padding: [10, 14],
+            textStyle: { color: t.tooltipText, fontFamily: 'Plus Jakarta Sans', fontSize: 12 },
+            formatter: params => {
+              const idx = params[0].dataIndex;
+              const bucket = agg.timeSeries[idx];
+              const dtHrs = ((bucket.unhealthy * 10) / 60).toFixed(2);
+              const pct = bucket.count > 0 ? ((bucket.healthy / bucket.count) * 100).toFixed(2) : '100.00';
+              const avgT = bucket.count > 0 ? (bucket.tempSum / bucket.count).toFixed(2) : '—';
+              return `
+                <div style="min-width:170px">
+                  <div style="font-weight:700;margin-bottom:6px;font-size:12px">${bucket.key}</div>
+                  <div style="display:flex;justify-content:space-between;gap:14px;margin:3px 0">
+                    <span style="color:${t.muted}"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${DELOITTE.green};margin-right:6px"></span>Healthy</span>
+                    <strong style="font-family:JetBrains Mono">${bucket.healthy.toLocaleString('id-ID')}</strong>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;gap:14px;margin:3px 0">
+                    <span style="color:${t.muted}"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${DELOITTE.orange};margin-right:6px"></span>Unhealthy</span>
+                    <strong style="font-family:JetBrains Mono;color:${bucket.unhealthy > 0 ? DELOITTE.orange : t.tooltipText}">${bucket.unhealthy} (${dtHrs}h)</strong>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;gap:14px;margin:3px 0">
+                    <span style="color:${t.muted}"><span style="display:inline-block;width:8px;height:2px;background:${DELOITTE.amber};margin-right:6px;vertical-align:middle"></span>Avg Temp</span>
+                    <strong style="font-family:JetBrains Mono">${avgT}°C</strong>
+                  </div>
+                  <div style="border-top:1px solid ${t.border};margin-top:6px;padding-top:5px;display:flex;justify-content:space-between;font-size:11px">
+                    <span style="color:${t.muted}">Uptime</span>
+                    <strong style="color:${DELOITTE.green}">${pct}%</strong>
+                  </div>
+                </div>
+              `;
+            }
+          },
+          grid: { left: 42, right: 42, top: 14, bottom: 26 },
+          xAxis: {
+            type: 'category',
+            data: labels,
+            axisLine: { show: false },
+            axisTick: { show: false },
+            axisLabel: { color: t.muted, fontSize: 11, fontFamily: 'Plus Jakarta Sans' }
+          },
+          yAxis: [
+            {
+              type: 'value',
+              min: y0Min,
+              max: y0Max,
+              splitNumber: 4,
+              splitLine: { lineStyle: { color: t.gridLine, type: 'dashed' } },
+              axisLabel: {
+                color: t.muted,
+                fontSize: 10,
+                fontFamily: 'JetBrains Mono',
+                formatter: v => (v < 0 ? '' : (v >= 1000 ? `${(v / 1000).toFixed(0)}k` : v))
+              }
+            },
+            {
+              type: 'value',
+              min: y1Min,
+              max: y1Max,
+              show: false
+            },
+            {
+              type: 'value',
+              min: Math.floor(Math.min(22, agg.minTemp - 1)),
+              max: Math.ceil(Math.max(28, agg.maxTemp + 1.5)),
+              position: 'right',
+              splitLine: { show: false },
+              axisLabel: {
+                color: DELOITTE.amber,
+                fontSize: 10,
+                fontFamily: 'JetBrains Mono',
+                formatter: v => `${v}°`
+              }
+            }
+          ],
+          series: [
+            {
+              name: 'Healthy',
+              type: 'bar',
+              yAxisIndex: 0,
+              barMaxWidth: 28,
+              barGap: '-100%',
+              itemStyle: {
+                borderRadius: [8, 8, 2, 2],
+                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                  { offset: 0, color: DELOITTE.green },
+                  { offset: 1, color: DELOITTE.greenMid }
+                ])
+              },
+              emphasis: {
+                itemStyle: { color: DELOITTE.greenDark }
+              },
+              markLine: {
+                silent: true,
+                symbol: ['none', 'none'],
+                label: { show: false },
+                lineStyle: { color: t.border, width: 1.5, type: 'solid' },
+                data: [{ yAxis: 0 }]
+              },
+              data: healthyData
+            },
+            {
+              name: 'Unhealthy',
+              type: 'bar',
+              yAxisIndex: 1,
+              barMaxWidth: 28,
+              itemStyle: {
+                borderRadius: [2, 2, 7, 7],
+                color: DELOITTE.orange
+              },
+              data: unhealthyRaw.map(v => (v > 0 ? -v : 0))
+            },
+            {
+              name: 'Avg Temp',
+              type: 'line',
+              yAxisIndex: 2,
+              smooth: 0.4,
+              symbol: 'circle',
+              symbolSize: 6,
+              lineStyle: { width: 2.2, color: DELOITTE.amber },
+              itemStyle: { color: DELOITTE.amber, borderColor: t.cardBg, borderWidth: 1.5 },
+              data: avgTempData
+            }
+          ]
+        };
+      } else {
+        // Area Trend Mode
+        option = {
+          animationDuration: 450,
+          tooltip: {
+            trigger: 'axis',
+            backgroundColor: t.tooltipBg,
+            borderColor: t.tooltipBorder,
+            borderWidth: 1,
+            textStyle: { color: t.tooltipText, fontFamily: 'Plus Jakarta Sans', fontSize: 12 },
+            formatter: params => {
+              const idx = params[0].dataIndex;
+              const b = agg.timeSeries[idx];
+              const avgT = b.count > 0 ? (b.tempSum / b.count).toFixed(2) : '—';
+              return `
+                <div style="font-weight:700;margin-bottom:5px">${b.key}</div>
+                <div>Healthy: <strong style="color:${DELOITTE.green}">${b.healthy.toLocaleString('id-ID')}</strong></div>
+                <div>Unhealthy: <strong style="color:${DELOITTE.orange}">${b.unhealthy} (${((b.unhealthy * 10) / 60).toFixed(2)}h)</strong></div>
+                <div>Avg Temp: <strong style="color:${DELOITTE.amber}">${avgT}°C</strong></div>
+              `;
+            }
+          },
+          grid: { left: 42, right: 42, top: 14, bottom: 26 },
+          xAxis: {
+            type: 'category',
+            boundaryGap: false,
+            data: labels,
+            axisLine: { show: false },
+            axisTick: { show: false },
+            axisLabel: { color: t.muted, fontSize: 11 }
+          },
+          yAxis: [
+            {
+              type: 'value',
+              splitLine: { lineStyle: { color: t.gridLine, type: 'dashed' } },
+              axisLabel: { color: t.muted, fontSize: 10, fontFamily: 'JetBrains Mono', formatter: v => (v >= 1000 ? `${(v / 1000).toFixed(0)}k` : v) }
+            },
+            {
+              type: 'value',
+              position: 'right',
+              splitLine: { show: false },
+              axisLabel: { color: DELOITTE.orange, fontSize: 10, fontFamily: 'JetBrains Mono' }
+            },
+            {
+              type: 'value',
+              min: Math.floor(Math.min(22, agg.minTemp - 1)),
+              max: Math.ceil(Math.max(28, agg.maxTemp + 1.5)),
+              show: false
+            }
+          ],
+          series: [
+            {
+              name: 'Healthy',
+              type: 'line',
+              yAxisIndex: 0,
+              smooth: 0.35,
+              showSymbol: false,
+              lineStyle: { width: 2.5, color: DELOITTE.green },
+              areaStyle: {
+                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                  { offset: 0, color: 'rgba(134, 188, 37, 0.38)' },
+                  { offset: 1, color: 'rgba(134, 188, 37, 0.02)' }
+                ])
+              },
+              data: healthyData
+            },
+            {
+              name: 'Unhealthy',
+              type: 'line',
+              yAxisIndex: 1,
+              smooth: 0.35,
+              symbol: 'circle',
+              symbolSize: 6,
+              lineStyle: { width: 2.5, color: DELOITTE.orange },
+              itemStyle: { color: DELOITTE.orange },
+              areaStyle: {
+                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                  { offset: 0, color: 'rgba(227, 82, 5, 0.30)' },
+                  { offset: 1, color: 'rgba(227, 82, 5, 0.01)' }
+                ])
+              },
+              data: unhealthyRaw
+            },
+            {
+              name: 'Avg Temp',
+              type: 'line',
+              yAxisIndex: 2,
+              smooth: 0.4,
+              lineStyle: { width: 2, type: 'dashed', color: DELOITTE.amber },
+              itemStyle: { color: DELOITTE.amber },
+              data: avgTempData
+            }
+          ]
+        };
+      }
+
+      charts.mainOverview.setOption(option, true);
+    }
+
+    // --- WIDGET 3: Spotlight Card ---
+    function renderSpotlightCard(agg) {
+      const sorted = [...agg.factories].sort((a, b) => a.uptimePct - b.uptimePct);
+      const target = state.spotlightMode === 'worst' ? sorted[0] : sorted[sorted.length - 1];
+
+      const badge = document.getElementById('spotlight-badge');
+      const nameEl = document.getElementById('spotlight-factory-name');
+      const locEl = document.getElementById('spotlight-location');
+      const upEl = document.getElementById('spotlight-uptime');
+      const dtEl = document.getElementById('spotlight-downtime');
+
+      if (!target) {
+        nameEl.textContent = 'Tidak ada data';
+        locEl.textContent = 'Ubah filter untuk melihat pabrik';
+        upEl.textContent = '—%';
+        dtEl.textContent = '— jam';
+        return;
+      }
+
+      const isWorst = state.spotlightMode === 'worst' && target.unhealthy > 0;
+      badge.innerHTML = isWorst
+        ? `<span class="h-1.5 w-1.5 rounded-full bg-deloitte-orange"></span><span class="text-[#FFB48A]">Highest Downtime</span>`
+        : `<span class="h-1.5 w-1.5 rounded-full bg-deloitte-green"></span><span class="text-deloitte-green">Top Performing</span>`;
+
+      nameEl.textContent = formatFactoryName(target.name);
+      locEl.textContent = `${target.city}, ${target.country} • ${target.deviceCount} devices`;
+      upEl.textContent = `${target.uptimePct.toFixed(3)}%`;
+      dtEl.textContent = `${target.downtimeHrs.toFixed(2)} jam`;
+
+      // Highlight Unhealthy quick action when active
+      const qaBtn = document.getElementById('qa-unhealthy-btn');
+      if (state.filters.unhealthyOnly) {
+        qaBtn.classList.add('border-deloitte-orange', 'bg-deloitte-orange/15', 'text-deloitte-orange');
+      } else {
+        qaBtn.classList.remove('border-deloitte-orange', 'bg-deloitte-orange/15', 'text-deloitte-orange');
+      }
+    }
+
+    // --- WIDGET 4: Thermal Limit Progress Bar ---
+    function renderThermalLimitBar(agg) {
+      const lim = state.thermalLimit;
+      const pct = agg.total > 0 ? Math.min(100, Math.max(0, (agg.avgTemp / lim) * 100)) : 0;
+      const bar = document.getElementById('thermal-progress-bar');
+
+      bar.style.width = `${pct.toFixed(1)}%`;
+      bar.classList.remove('bg-deloitte-green', 'bg-deloitte-amber', 'bg-deloitte-orange');
+      if (agg.avgTemp >= lim) bar.classList.add('bg-deloitte-orange');
+      else if (agg.avgTemp >= lim - 2) bar.classList.add('bg-deloitte-amber');
+      else bar.classList.add('bg-deloitte-green');
+
+      document.getElementById('thermal-limit-val').textContent = `${lim}°C`;
+      document.getElementById('thermal-bar-avg').textContent = agg.total > 0 ? `${agg.avgTemp.toFixed(2)}°C avg` : '—°C';
+      document.getElementById('thermal-bar-peak').textContent = agg.total > 0 ? `Peak: ${agg.maxTemp.toFixed(1)}°C` : 'Peak: —';
+      document.getElementById('thermal-bar-max').textContent = `Batas Aman ${lim}.0°C (${pct.toFixed(0)}%)`;
+    }
+
+    // --- WIDGET 5: Quick Automated Insight Banner ---
+    function renderQuickInsightBanner(agg) {
+      const textEl = document.getElementById('quick-insight-text');
+      const ctaEl = document.getElementById('quick-insight-cta');
+
+      if (agg.total === 0) {
+        textEl.textContent = 'Tidak ada data telemetri yang cocok dengan kombinasi filter saat ini. Klik Reset Filter untuk memulihkan tampilan.';
+        ctaEl.classList.add('hidden');
+        return;
+      }
+
+      // Find worst factory+section
+      const worstFS = [...agg.factorySections].sort((a, b) => (b.unhealthy + b.zAnom) - (a.unhealthy + a.zAnom))[0];
+      const worstType = [...agg.deviceTypes].sort((a, b) => b.unhealthy - a.unhealthy)[0];
+
+      if (worstFS && worstFS.unhealthy > 0) {
+        const dominantInSection = Object.entries(worstFS.types).sort((a, b) => b[1] - a[1])[0];
+        const domTypeName = dominantInSection ? dominantInSection[0] : (worstType ? worstType.name : 'mesin');
+        const hrs = ((worstFS.unhealthy * 10) / 60).toFixed(1);
+        state.hotspot = { factory: worstFS.factory, section: worstFS.section, deviceType: domTypeName };
+
+        textEl.innerHTML = `Section dengan frekuensi anomali tertinggi adalah <strong class="text-deloitte-orange">${formatSectionName(worstFS.section)}</strong> di <strong>${formatFactoryName(worstFS.factory)}</strong> (${worstFS.unhealthy} insiden / ${hrs} jam downtime), didominasi tipe <strong class="text-deloitte-greenDark dark:text-deloitte-green">${domTypeName}</strong>${agg.thermalAnomCount > 0 ? ` — plus ${agg.thermalAnomCount} lonjakan suhu Z-Score > ${state.zThreshold.toFixed(1)}σ.` : '.'}`;
+        ctaEl.classList.remove('hidden');
+      } else if (agg.thermalAnomCount > 0 && agg.maxZRec) {
+        state.hotspot = { factory: agg.maxZRec.factory, section: agg.maxZRec.section, deviceType: agg.maxZRec.deviceType };
+        textEl.innerHTML = `Seluruh mesin berstatus healthy, namun algoritma Z-Score mendeteksi <strong class="text-deloitte-amber">${agg.thermalAnomCount} anomali suhu (&gt;${state.zThreshold.toFixed(1)}σ)</strong> dengan puncak ${agg.maxZRec.temperature}°C pada <strong>${agg.maxZRec.deviceType}</strong> di ${formatFactoryName(agg.maxZRec.factory)}.`;
+        ctaEl.classList.remove('hidden');
+      } else {
+        state.hotspot = { factory: null, section: null, deviceType: null };
+        textEl.innerHTML = `Operasional sangat stabil: <strong class="text-deloitte-greenDark dark:text-deloitte-green">100% healthy</strong> dengan rata-rata suhu ${agg.avgTemp.toFixed(1)}°C (rentang ${agg.minTemp}–${agg.maxTemp}°C) dan nol pelanggaran Z-Score &gt; ${state.zThreshold.toFixed(1)}σ.`;
+        ctaEl.classList.add('hidden');
+      }
+    }
+
+    // --- WIDGET 6: Device Type Breakdown ---
+    function renderDeviceBreakdown(agg) {
+      const mode = state.deviceBreakdownMode;
+      const isDowntime = mode === 'downtime';
+
+      const items = [...agg.deviceTypes].sort((a, b) =>
+        isDowntime ? (b.unhealthy - a.unhealthy || b.total - a.total) : (b.total - a.total)
+      );
+
+      const denom = isDowntime
+        ? items.reduce((acc, x) => acc + x.unhealthy, 0)
+        : items.reduce((acc, x) => acc + x.total, 0);
+
+      document.getElementById('device-breakdown-sub').textContent = isDowntime
+        ? 'Distribusi insiden unhealthy per tipe'
+        : 'Distribusi volume pembacaan per tipe';
+      document.getElementById('device-breakdown-headline').textContent = isDowntime
+        ? `${agg.downtimeHours.toFixed(1)} jam`
+        : agg.total.toLocaleString('id-ID');
+      document.getElementById('device-breakdown-unit').textContent = isDowntime
+        ? `(${agg.unhealthyCount} unhealthy)`
+        : 'pembacaan';
+
+      const segColors = [DELOITTE.orange, DELOITTE.amber, DELOITTE.green, DELOITTE.greenMid, DELOITTE.greenDark, '#00A3E0', '#0076A8', '#64748B', '#94A3B8'];
+      const barEl = document.getElementById('device-stacked-bar');
+      const listEl = document.getElementById('device-breakdown-list');
+
+      if (items.length === 0) {
+        barEl.innerHTML = '<div class="h-full w-full bg-light-bg dark:bg-dark-border"></div>';
+        listEl.innerHTML = '<p class="py-6 text-center text-xs text-light-muted dark:text-dark-muted">Tidak ada data mesin</p>';
+        return;
+      }
+
+      // Build Stacked Pill Bar
+      let barHtml = '';
+      items.forEach((item, idx) => {
+        const val = isDowntime ? item.unhealthy : item.total;
+        const pct = denom > 0 ? (val / denom) * 100 : (100 / items.length);
+        if (pct <= 0) return;
+        const color = isDowntime
+          ? (idx === 0 ? DELOITTE.orange : idx === 1 ? DELOITTE.amber : segColors[idx % segColors.length])
+          : segColors[(idx + 2) % segColors.length];
+        barHtml += `<div style="width:${Math.max(2, pct)}%;background:${color}" class="h-full rounded-sm transition-all duration-300 cursor-pointer hover:opacity-85" title="${item.name}: ${val.toLocaleString('id-ID')} (${pct.toFixed(1)}%)" onclick="quickFilterDeviceType('${item.name}')"></div>`;
+      });
+      barEl.innerHTML = barHtml || '<div class="h-full w-full rounded-sm bg-deloitte-green/25"></div>';
+
+      // Build List
+      listEl.innerHTML = items.map((item, idx) => {
+        const val = isDowntime ? item.unhealthy : item.total;
+        const pct = denom > 0 ? (val / denom) * 100 : 0;
+        const color = isDowntime
+          ? (val === 0 ? '#9EA3AB' : (idx === 0 ? DELOITTE.orange : idx === 1 ? DELOITTE.amber : segColors[idx % segColors.length]))
+          : segColors[(idx + 2) % segColors.length];
+        const active = state.filters.deviceType === item.name;
+        return `
+          <button onclick="quickFilterDeviceType('${item.name}')" class="flex w-full items-center justify-between rounded-xl px-2 py-1.5 text-left text-xs transition ${active ? 'bg-deloitte-green/15 font-bold' : 'hover:bg-light-bg dark:hover:bg-dark-bg'}">
+            <span class="flex items-center gap-2 min-w-0">
+              <span class="h-2.5 w-2.5 shrink-0 rounded-xs" style="background:${color}"></span>
+              <span class="truncate font-medium text-light-text dark:text-dark-text">${item.name}</span>
+            </span>
+            <span class="flex items-center gap-2 shrink-0 font-mono tabular-nums">
+              <span class="text-[11px] text-light-muted dark:text-dark-muted">${isDowntime ? `${item.downtimeHrs.toFixed(1)}h` : item.total.toLocaleString('id-ID')}</span>
+              <span class="w-10 text-right font-semibold text-light-text dark:text-dark-text">${pct.toFixed(0)}%</span>
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // --- WIDGET 7: Semi-Circle Health / Thermal Gauge (Apache ECharts) ---
+    function renderHealthGauge(agg) {
+      const el = document.getElementById('chart-health-gauge');
+      if (!charts.healthGauge) charts.healthGauge = echarts.init(el);
+      const t = getChartTheme();
+
+      const isHealth = state.gaugeMode === 'health';
+      const val = isHealth ? agg.healthPct : agg.thermalStabilityPct;
+      const color = val >= 98 ? DELOITTE.green : val >= 92 ? DELOITTE.amber : DELOITTE.orange;
+
+      document.getElementById('gauge-subtitle').textContent = isHealth ? 'Overall Equipment Health' : 'Thermal Stability Index';
+      document.getElementById('gauge-top-kpi').textContent = isHealth
+        ? `${agg.healthyCount.toLocaleString('id-ID')} OK`
+        : `${agg.avgTemp.toFixed(1)}°C avg`;
+
+      const pill = document.getElementById('gauge-status-pill');
+      if (val >= 98) {
+        pill.className = 'inline-flex items-center gap-1 rounded-full bg-deloitte-green/15 px-2 py-0.5 text-[10px] font-bold text-deloitte-greenDark dark:text-deloitte-green';
+        pill.textContent = 'Prima';
+      } else if (val >= 92) {
+        pill.className = 'inline-flex items-center gap-1 rounded-full bg-deloitte-amber/15 px-2 py-0.5 text-[10px] font-bold text-deloitte-amber';
+        pill.textContent = 'Waspada';
+      } else {
+        pill.className = 'inline-flex items-center gap-1 rounded-full bg-deloitte-orange/15 px-2 py-0.5 text-[10px] font-bold text-deloitte-orange';
+        pill.textContent = 'Risiko';
+      }
+
+      document.getElementById('gauge-footer').textContent = isHealth
+        ? `Berdasarkan ${agg.total.toLocaleString('id-ID')} pembacaan sensor (${agg.unhealthyCount} unhealthy)`
+        : `Max |Z-Score|: ${agg.maxAbsZ.toFixed(2)}σ • ${agg.thermalAnomCount} anomali > ${state.zThreshold.toFixed(1)}σ`;
+
+      charts.healthGauge.setOption({
+        animationDuration: 500,
+        series: [
+          {
+            type: 'gauge',
+            startAngle: 180,
+            endAngle: 0,
+            center: ['50%', '74%'],
+            radius: '108%',
+            min: 0,
+            max: 100,
+            splitNumber: 10,
+            progress: {
+              show: true,
+              width: 20,
+              roundCap: false,
+              itemStyle: {
+                color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+                  { offset: 0, color: DELOITTE.green },
+                  { offset: 0.7, color: DELOITTE.greenMid },
+                  { offset: 1, color }
+                ])
+              }
+            },
+            pointer: { show: false },
+            axisLine: {
+              lineStyle: {
+                width: 20,
+                color: [[1, t.track]]
+              }
+            },
+            axisTick: { show: false },
+            splitLine: {
+              distance: -20,
+              length: 20,
+              lineStyle: { color: t.cardBg, width: 3 }
+            },
+            axisLabel: { show: false },
+            title: {
+              show: true,
+              offsetCenter: [0, '8%'],
+              color: t.muted,
+              fontSize: 11,
+              fontFamily: 'Plus Jakarta Sans'
+            },
+            detail: {
+              valueAnimation: true,
+              offsetCenter: [0, '-20%'],
+              fontSize: 28,
+              fontWeight: 800,
+              fontFamily: 'Plus Jakarta Sans',
+              color: t.text,
+              formatter: v => `${v.toFixed(val > 99 && val < 100 ? 2 : 1)}%`
+            },
+            data: [{ value: Number(val.toFixed(2)), name: isHealth ? 'Equipment Uptime' : 'Thermal Index' }]
+          }
+        ]
+      }, true);
+    }
+
+    // --- WIDGET 8: Factory / Section Health Tracker ---
+    function renderHealthTracker(agg) {
+      const isFactory = state.trackerMode === 'factory';
+      const list = [...(isFactory ? agg.factories : agg.sections)].sort((a, b) => a.uptimePct - b.uptimePct);
+      const container = document.getElementById('health-tracker-list');
+
+      if (list.length === 0) {
+        container.innerHTML = '<p class="py-8 text-center text-xs text-light-muted dark:text-dark-muted">Tidak ada data lokasi</p>';
+        return;
+      }
+
+      container.innerHTML = list.map(item => {
+        // Visually scale bar around realistic industrial SLA (95%..100% or proportional if lower) so differences stand out cleanly
+        const barPct = Math.max(8, Math.min(100, item.uptimePct));
+        const hasIssue = item.unhealthy > 0;
+        const barColor = item.uptimePct >= 99.95 ? 'bg-deloitte-green'
+          : item.uptimePct >= 99.85 ? 'bg-deloitte-greenMid'
+          : item.uptimePct >= 99.5 ? 'bg-deloitte-amber'
+          : 'bg-deloitte-orange';
+        const subText = isFactory
+          ? `${capitalize(item.city)}, ${capitalize(item.country)}`
+          : `${item.deviceCount} perangkat aktif`;
+        const clickHandler = isFactory
+          ? `quickFilterFactory('${item.name}')`
+          : `quickFilterSection('${item.name}')`;
+
+        return `
+          <div onclick="${clickHandler}" class="group cursor-pointer rounded-2xl border border-transparent p-2 -mx-1 hover:border-light-border dark:hover:border-dark-border hover:bg-light-bg/70 dark:hover:bg-dark-bg transition">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${hasIssue ? 'bg-deloitte-orange/12 text-deloitte-orange' : 'bg-deloitte-green/12 text-deloitte-green'}">
+                  <i data-lucide="${isFactory ? 'building-2' : 'grid-2x2'}" class="h-4 w-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="truncate text-xs font-bold text-light-text dark:text-dark-text group-hover:text-deloitte-greenDark dark:group-hover:text-deloitte-green transition">
+                    ${isFactory ? formatFactoryName(item.name) : formatSectionName(item.name)}
+                  </p>
+                  <p class="truncate text-[10.5px] text-light-muted dark:text-dark-muted">${subText}</p>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-mono text-xs font-bold text-light-text dark:text-dark-text tabular-nums">${item.uptimePct.toFixed(2)}%</p>
+                <p class="font-mono text-[10px] ${hasIssue ? 'text-deloitte-orange font-semibold' : 'text-light-muted dark:text-dark-muted'} tabular-nums">${item.downtimeHrs.toFixed(1)}h down</p>
+              </div>
+            </div>
+            <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-light-bg dark:bg-dark-border">
+              <div class="h-full rounded-full ${barColor} transition-all duration-500" style="width:${barPct.toFixed(1)}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- WIDGET 9: Anomaly & Event Logs ---
+    function renderAnomalyLogsWidget(agg) {
+      const zThr = state.zThreshold;
+      const mode = state.logWidgetFilter;
+      let items = agg.alertLogs;
+      if (mode === 'unhealthy') items = items.filter(r => r.isUnhealthy);
+      else if (mode === 'zscore') items = items.filter(r => Math.abs(r.zScore) > zThr);
+
+      document.getElementById('logs-widget-count').textContent = `${items.length.toLocaleString('id-ID')} kejadian terdeteksi`;
+      const container = document.getElementById('anomaly-logs-list');
+
+      if (items.length === 0) {
+        const extraHint = mode === 'zscore'
+          ? `Rentang suhu stabil (max |Z| = ${agg.maxAbsZ.toFixed(2)}σ ≤ ${zThr.toFixed(1)}σ). Coba turunkan ambang σ di tab Anomaly Detection.`
+          : 'Tidak ada insiden unhealthy atau anomali suhu pada filter ini.';
+        container.innerHTML = `
+          <div class="flex flex-col items-center justify-center rounded-2xl bg-light-bg/70 dark:bg-dark-bg px-4 py-8 text-center">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-deloitte-green/15 text-deloitte-green">
+              <i data-lucide="check-circle-2" class="h-5 w-5"></i>
+            </div>
+            <p class="mt-2.5 text-xs font-bold text-light-text dark:text-dark-text">Semua Normal</p>
+            <p class="mt-1 text-[11px] leading-relaxed text-light-muted dark:text-dark-muted">${extraHint}</p>
+          </div>
+        `;
+        return;
+      }
+
+      const display = items.slice(0, 40);
+      container.innerHTML = display.map(r => {
+        const iconName = DEVICE_ICONS[r.deviceType] || 'cpu';
+        const isZ = Math.abs(r.zScore) > zThr;
+        const badgeHtml = r.isUnhealthy
+          ? `<span class="shrink-0 rounded-md bg-deloitte-orange/15 px-1.5 py-0.5 text-[9.5px] font-bold tracking-wide text-deloitte-orange">UNHEALTHY</span>`
+          : `<span class="shrink-0 rounded-md bg-deloitte-amber/15 px-1.5 py-0.5 text-[9.5px] font-bold tracking-wide text-deloitte-amber">Z-ANOMALY</span>`;
+
+        return `
+          <div onclick="openDeviceModal('${r.deviceID}')" class="flex cursor-pointer items-center gap-2.5 rounded-2xl border border-transparent p-2 hover:border-light-border dark:hover:border-dark-border hover:bg-light-bg/80 dark:hover:bg-dark-bg transition">
+            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${r.isUnhealthy ? 'bg-deloitte-orange/12 text-deloitte-orange' : 'bg-deloitte-amber/15 text-deloitte-amber'}">
+              <i data-lucide="${iconName}" class="h-4 w-4"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="truncate text-xs font-bold text-light-text dark:text-dark-text" title="${r.deviceType} (${r.deviceID})">${r.deviceType}</span>
+                ${badgeHtml}
+              </div>
+              <div class="mt-0.5 flex items-center justify-between gap-2 text-[10.5px] text-light-muted dark:text-dark-muted">
+                <span class="truncate" title="${r.factory} / ${r.section} / ${r.deviceID}">${formatFactoryShort(r.factory)} • ${r.section.replace('section-', 'S')}</span>
+                <span class="shrink-0 font-mono tabular-nums">
+                  <strong class="text-light-text dark:text-dark-text">${r.temperature}°C</strong> · ${isZ ? `Z${r.zScore >= 0 ? '+' : ''}${r.zScore.toFixed(1)}` : formatTimestampShort(r.timestamp)}
+                </span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. VIEW 2: FACTORIES & SECTIONS DEEP DIVE
+    // =========================================================================
+    function renderFactoriesView(agg) {
+      const grid = document.getElementById('factories-cards-grid');
+      const sortedFactories = [...agg.factories].sort((a, b) => a.uptimePct - b.uptimePct);
+
+      grid.innerHTML = sortedFactories.map(f => {
+        const isCritical = f.unhealthy > 20;
+        return `
+          <div onclick="quickFilterFactory('${f.name}'); switchView('overview');" class="bento-card cursor-pointer p-5 transition hover:-translate-y-0.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-light-muted dark:text-dark-muted">${f.country} • ${f.city}</span>
+                <h3 class="mt-0.5 text-base font-extrabold text-light-text dark:text-dark-text">${formatFactoryName(f.name)}</h3>
+              </div>
+              <span class="rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold ${isCritical ? 'bg-deloitte-orange/15 text-deloitte-orange' : 'bg-deloitte-green/15 text-deloitte-greenDark dark:text-deloitte-green'}">${f.uptimePct.toFixed(2)}%</span>
+            </div>
+            <div class="mt-4 grid grid-cols-3 gap-2 border-t border-light-border dark:border-dark-border pt-3 text-center">
+              <div>
+                <p class="text-[10px] text-light-muted dark:text-dark-muted">Downtime</p>
+                <p class="font-mono text-sm font-bold ${f.unhealthy > 0 ? 'text-deloitte-orange' : 'text-deloitte-green'} tabular-nums">${f.downtimeHrs.toFixed(1)}h</p>
+              </div>
+              <div>
+                <p class="text-[10px] text-light-muted dark:text-dark-muted">Avg Temp</p>
+                <p class="font-mono text-sm font-bold text-light-text dark:text-dark-text tabular-nums">${f.avgTemp.toFixed(1)}°C</p>
+              </div>
+              <div>
+                <p class="text-[10px] text-light-muted dark:text-dark-muted">Devices</p>
+                <p class="font-mono text-sm font-bold text-light-text dark:text-dark-text tabular-nums">${f.deviceCount}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Heatmap: Factory x Section
+      const t = getChartTheme();
+      const hmEl = document.getElementById('chart-factory-heatmap');
+      if (!charts.factoryHeatmap) charts.factoryHeatmap = echarts.init(hmEl);
+
+      const facNames = [...new Set(agg.factories.map(f => f.name))].sort();
+      const secNames = [...new Set(agg.sections.map(s => s.name))].sort();
+      const fsLookup = new Map(agg.factorySections.map(x => [`${x.factory}|${x.section}`, x.unhealthy]));
+
+      const hmData = [];
+      let hmMax = 1;
+      facNames.forEach((fn, fi) => {
+        secNames.forEach((sn, si) => {
+          const val = fsLookup.get(`${fn}|${sn}`) || 0;
+          if (val > hmMax) hmMax = val;
+          hmData.push([si, fi, val]);
+        });
+      });
+
+      charts.factoryHeatmap.setOption({
+        animationDuration: 400,
+        tooltip: {
+          position: 'top',
+          backgroundColor: t.tooltipBg,
+          borderColor: t.tooltipBorder,
+          textStyle: { color: t.tooltipText, fontSize: 12 },
+          formatter: p => {
+            const fn = formatFactoryName(facNames[p.data[1]]);
+            const sn = formatSectionName(secNames[p.data[0]]);
+            const c = p.data[2];
+            return `<strong>${fn} — ${sn}</strong><br/>Unhealthy: <strong style="color:${c > 0 ? DELOITTE.orange : DELOITTE.green}">${c} insiden (${((c * 10) / 60).toFixed(2)} jam)</strong>`;
+          }
+        },
+        grid: { left: 135, right: 20, top: 15, bottom: 52 },
+        xAxis: {
+          type: 'category',
+          data: secNames.map(formatSectionName),
+          axisLine: { show: false },
+          axisTick: { show: false },
+          axisLabel: { color: t.muted, fontSize: 11 }
+        },
+        yAxis: {
+          type: 'category',
+          data: facNames.map(formatFactoryShort),
+          axisLine: { show: false },
+          axisTick: { show: false },
+          axisLabel: { color: t.text, fontSize: 11, fontWeight: 600 }
+        },
+        visualMap: {
+          min: 0,
+          max: hmMax,
+          orient: 'horizontal',
+          left: 'center',
+          bottom: 4,
+          itemHeight: 140,
+          itemWidth: 10,
+          textStyle: { color: t.muted, fontSize: 10 },
+          inRange: {
+            color: t.dark
+              ? ['#1C221B', '#26890D', '#ED8B00', '#E35205']
+              : ['#ECF4DF', '#86BC25', '#ED8B00', '#E35205']
+          }
+        },
+        series: [{
+          type: 'heatmap',
+          data: hmData,
+          label: {
+            show: true,
+            fontFamily: 'JetBrains Mono',
+            fontWeight: 700,
+            fontSize: 12,
+            color: p => (t.dark ? '#FFFFFF' : (p.data[2] > hmMax * 0.35 ? '#FFFFFF' : '#000000'))
+          },
+          itemStyle: { borderRadius: 10, borderColor: t.cardBg, borderWidth: 4 }
+        }]
+      }, true);
+
+      // Bar Chart: Factory x DeviceType Downtime Hours
+      const fdEl = document.getElementById('chart-factory-devicetype');
+      if (!charts.factoryDeviceType) charts.factoryDeviceType = echarts.init(fdEl);
+      const dtNames = [...new Set(agg.deviceTypes.map(d => d.name))].sort();
+      const fdLookup = new Map(agg.factoryDeviceTypes.map(x => [`${x.factory}|${x.deviceType}`, (x.unhealthy * 10) / 60]));
+
+      const facColors = [DELOITTE.green, DELOITTE.orange, DELOITTE.greenDark, DELOITTE.amber];
+      const series = facNames.map((fn, idx) => ({
+        name: formatFactoryShort(fn),
+        type: 'bar',
+        stack: 'downtime',
+        barMaxWidth: 28,
+        itemStyle: { color: facColors[idx % facColors.length], borderRadius: idx === facNames.length - 1 ? [6, 6, 0, 0] : [0, 0, 0, 0] },
+        data: dtNames.map(dt => Number((fdLookup.get(`${fn}|${dt}`) || 0).toFixed(2)))
+      }));
+
+      charts.factoryDeviceType.setOption({
+        animationDuration: 450,
+        tooltip: {
+          trigger: 'axis',
+          axisPointer: { type: 'shadow' },
+          backgroundColor: t.tooltipBg,
+          borderColor: t.tooltipBorder,
+          textStyle: { color: t.tooltipText, fontSize: 12 }
+        },
+        legend: { top: 0, textStyle: { color: t.muted, fontSize: 11 } },
+        grid: { left: 45, right: 16, top: 36, bottom: 52 },
+        xAxis: {
+          type: 'category',
+          data: dtNames,
+          axisLine: { show: false },
+          axisTick: { show: false },
+          axisLabel: { color: t.muted, fontSize: 10, rotate: 28 }
+        },
+        yAxis: {
+          type: 'value',
+          name: 'Jam',
+          nameTextStyle: { color: t.muted, fontSize: 10 },
+          splitLine: { lineStyle: { color: t.gridLine, type: 'dashed' } },
+          axisLabel: { color: t.muted, fontSize: 10, fontFamily: 'JetBrains Mono' }
+        },
+        series
+      }, true);
+    }
+
+    // =========================================================================
+    // 8. VIEW 3: ANOMALY DETECTION (Z-SCORE ENGINE VIEW)
+    // =========================================================================
+    function renderAnomaliesView(agg) {
+      document.querySelectorAll('.z-thr-text').forEach(el => el.textContent = state.zThreshold.toFixed(1));
+      document.getElementById('anom-kpi-thermal').textContent = agg.thermalAnomCount.toLocaleString('id-ID');
+      document.getElementById('anom-kpi-unhealthy').textContent = agg.unhealthyCount.toLocaleString('id-ID');
+      document.getElementById('anom-kpi-unhealthy-sub').textContent = `${agg.downtimeHours.toFixed(2)} jam total downtime`;
+      document.getElementById('anom-kpi-maxz').textContent = `${agg.maxAbsZ.toFixed(2)}σ`;
+      document.getElementById('anom-kpi-maxz-sub').textContent = agg.maxZRec
+        ? `${agg.maxZRec.deviceType} (${agg.maxZRec.temperature}°C) • ${formatFactoryShort(agg.maxZRec.factory)}`
+        : 'Tidak ada data';
+      document.getElementById('anom-kpi-hidden').textContent = agg.hiddenThermalRisk.toLocaleString('id-ID');
+
+      // Table: Per-DeviceType Baseline Stats
+      const tbody = document.getElementById('zscore-stats-tbody');
+      const rows = [...agg.deviceTypes].sort((a, b) => b.maxAbsZ - a.maxAbsZ);
+      tbody.innerHTML = rows.map(d => {
+        const base = state.typeStats[d.name] || { mean: d.avgTemp, std: 0 };
+        const totalAlerts = d.unhealthy + d.zAnom;
+        return `
+          <tr class="hover:bg-light-bg/70 dark:hover:bg-dark-bg transition">
+            <td class="py-2.5 pr-2 font-sans font-semibold text-light-text dark:text-dark-text">${d.name}</td>
+            <td class="py-2.5 px-2 text-right text-light-muted dark:text-dark-muted">${base.mean.toFixed(2)}°</td>
+            <td class="py-2.5 px-2 text-right text-light-muted dark:text-dark-muted">±${base.std.toFixed(2)}</td>
+            <td class="py-2.5 px-2 text-right font-bold ${d.maxAbsZ > state.zThreshold ? 'text-deloitte-orange' : 'text-deloitte-green'}">${d.maxAbsZ.toFixed(2)}σ</td>
+            <td class="py-2.5 pl-2 text-right">
+              <span class="rounded-md px-2 py-0.5 text-[11px] font-bold ${totalAlerts > 0 ? 'bg-deloitte-orange/15 text-deloitte-orange' : 'bg-deloitte-green/15 text-deloitte-greenDark dark:text-deloitte-green'}">${totalAlerts}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Chart: Z-Score Peak & Threshold Envelope per Device Type
+      const el = document.getElementById('chart-zscore-analysis');
+      if (!charts.zScoreAnalysis) charts.zScoreAnalysis = echarts.init(el);
+      const t = getChartTheme();
+
+      const cats = rows.map(r => r.name);
+      const maxZs = rows.map(r => Number(r.maxAbsZ.toFixed(3)));
+      const unhealthyCnt = rows.map(r => r.unhealthy);
+
+      charts.zScoreAnalysis.setOption({
+        animationDuration: 450,
+        tooltip: {
+          trigger: 'axis',
+          axisPointer: { type: 'shadow' },
+          backgroundColor: t.tooltipBg,
+          borderColor: t.tooltipBorder,
+          textStyle: { color: t.tooltipText, fontSize: 12 }
+        },
+        legend: { top: 0, textStyle: { color: t.muted, fontSize: 11 } },
+        grid: { left: 46, right: 46, top: 38, bottom: 52 },
+        xAxis: {
+          type: 'category',
+          data: cats,
+          axisLine: { show: false },
+          axisTick: { show: false },
+          axisLabel: { color: t.muted, fontSize: 10, rotate: 26 }
+        },
+        yAxis: [
+          {
+            type: 'value',
+            name: 'Max |Z| (σ)',
+            min: 0,
+            max: Math.max(3.5, Math.ceil((agg.maxAbsZ + 0.8) * 2) / 2),
+            interval: 0.5,
+            nameTextStyle: { color: t.muted, fontSize: 10 },
+            splitLine: { lineStyle: { color: t.gridLine, type: 'dashed' } },
+            axisLabel: { color: t.muted, fontSize: 10, fontFamily: 'JetBrains Mono', formatter: v => `${v.toFixed(1)}σ` }
+          },
+          {
+            type: 'value',
+            name: 'Unhealthy',
+            position: 'right',
+            nameTextStyle: { color: DELOITTE.orange, fontSize: 10 },
+            splitLine: { show: false },
+            axisLabel: { color: DELOITTE.orange, fontSize: 10, fontFamily: 'JetBrains Mono' }
+          }
+        ],
+        series: [
+          {
+            name: 'Max |Z-Score|',
+            type: 'bar',
+            yAxisIndex: 0,
+            barMaxWidth: 26,
+            itemStyle: {
+              color: DELOITTE.green,
+              borderRadius: [7, 7, 0, 0]
+            },
+            data: maxZs.map(v => ({
+              value: v,
+              itemStyle: {
+                borderRadius: [7, 7, 0, 0],
+                color: v > state.zThreshold ? DELOITTE.amber : DELOITTE.green
+              }
+            })),
+            markLine: {
+              symbol: ['none', 'none'],
+              lineStyle: { color: DELOITTE.orange, type: 'dashed', width: 2 },
+              label: {
+                position: 'insideEndTop',
+                distance: 4,
+                formatter: `Threshold ${state.zThreshold.toFixed(1)}σ`,
+                color: DELOITTE.orange,
+                fontWeight: 700,
+                fontSize: 11
+              },
+              data: [{ yAxis: state.zThreshold }]
+            }
+          },
+          {
+            name: 'Unhealthy Events',
+            type: 'line',
+            yAxisIndex: 1,
+            smooth: 0.3,
+            symbol: 'circle',
+            symbolSize: 8,
+            lineStyle: { color: DELOITTE.orange, width: 2.5 },
+            itemStyle: { color: DELOITTE.orange, borderColor: t.cardBg, borderWidth: 2 },
+            data: unhealthyCnt
+          }
+        ]
+      }, true);
+    }
+
+    // =========================================================================
+    // 9. VIEW 4: MACHINE LOGS TABLE (PAGINATED)
+    // =========================================================================
+    function renderLogsView() {
+      const statusFilter = document.getElementById('logs-status-select').value;
+      const sortMode = document.getElementById('logs-sort-select').value;
+      const zThr = state.zThreshold;
+
+      let list;
+      if (statusFilter === 'alerts') {
+        list = state.filteredRecords.filter(r => r.isUnhealthy || Math.abs(r.zScore) > zThr);
+      } else if (statusFilter === 'unhealthy') {
+        list = state.filteredRecords.filter(r => r.isUnhealthy);
+      } else if (statusFilter === 'zscore') {
+        list = state.filteredRecords.filter(r => Math.abs(r.zScore) > zThr);
+      } else {
+        list = state.filteredRecords.slice();
+      }
+
+      if (sortMode === 'time-desc') list.sort((a, b) => b.timestamp - a.timestamp);
+      else if (sortMode === 'z-desc') list.sort((a, b) => Math.abs(b.zScore) - Math.abs(a.zScore));
+      else if (sortMode === 'temp-desc') list.sort((a, b) => b.temperature - a.temperature);
+      else if (sortMode === 'temp-asc') list.sort((a, b) => a.temperature - b.temperature);
+
+      state.logsFilteredCache = list;
+      const totalPages = Math.max(1, Math.ceil(list.length / state.logsPerPage));
+      if (state.logsPage > totalPages) state.logsPage = totalPages;
+
+      const start = (state.logsPage - 1) * state.logsPerPage;
+      const end = Math.min(list.length, start + state.logsPerPage);
+      const pageRows = list.slice(start, end);
+
+      document.getElementById('logs-table-subtitle').textContent =
+        `${list.length.toLocaleString('id-ID')} baris ditemukan dari ${state.filteredRecords.length.toLocaleString('id-ID')} telemetri terfilter`;
+      document.getElementById('logs-pagination-info').textContent =
+        list.length > 0 ? `Menampilkan ${(start + 1).toLocaleString('id-ID')} – ${end.toLocaleString('id-ID')} dari ${list.length.toLocaleString('id-ID')} baris` : '0 baris';
+      document.getElementById('logs-page-num').textContent = `${state.logsPage} / ${totalPages}`;
+      document.getElementById('logs-prev-btn').disabled = state.logsPage <= 1;
+      document.getElementById('logs-next-btn').disabled = state.logsPage >= totalPages;
+
+      const tbody = document.getElementById('full-logs-tbody');
+      if (pageRows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-12 text-center text-xs text-light-muted dark:text-dark-muted">Tidak ada log yang cocok dengan kriteria ini. Coba pilih "Semua Telemetri" di dropdown status.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = pageRows.map(r => {
+        const isZ = Math.abs(r.zScore) > zThr;
+        let statusBadge = `<span class="inline-flex items-center gap-1 rounded-full bg-deloitte-green/15 px-2.5 py-0.5 text-[11px] font-bold text-deloitte-greenDark dark:text-deloitte-green">Healthy</span>`;
+        if (r.isUnhealthy && isZ) {
+          statusBadge = `<span class="inline-flex items-center gap-1 rounded-full bg-deloitte-orange/15 px-2.5 py-0.5 text-[11px] font-bold text-deloitte-orange">Unhealthy + Z</span>`;
+        } else if (r.isUnhealthy) {
+          statusBadge = `<span class="inline-flex items-center gap-1 rounded-full bg-deloitte-orange/15 px-2.5 py-0.5 text-[11px] font-bold text-deloitte-orange">Unhealthy</span>`;
+        } else if (isZ) {
+          statusBadge = `<span class="inline-flex items-center gap-1 rounded-full bg-deloitte-amber/15 px-2.5 py-0.5 text-[11px] font-bold text-deloitte-amber">Temp Anomaly</span>`;
+        }
+
+        return `
+          <tr onclick="openDeviceModal('${r.deviceID}')" class="cursor-pointer hover:bg-light-bg/75 dark:hover:bg-dark-bg transition">
+            <td class="whitespace-nowrap px-4 py-2.5 font-mono text-[11px] text-light-muted dark:text-dark-muted">${new Date(r.timestamp).toISOString().replace('T', ' ').slice(0, 19)}</td>
+            <td class="whitespace-nowrap px-4 py-2.5 font-mono text-[11px] font-semibold text-light-text dark:text-dark-text" title="${r.deviceID}">${r.deviceID.slice(0, 13)}…</td>
+            <td class="whitespace-nowrap px-4 py-2.5 font-semibold text-light-text dark:text-dark-text">${r.deviceType}</td>
+            <td class="whitespace-nowrap px-4 py-2.5 text-light-muted dark:text-dark-muted">${formatFactoryShort(r.factory)} <span class="text-[11px] opacity-70">/ ${r.section}</span></td>
+            <td class="whitespace-nowrap px-4 py-2.5 text-right font-mono font-bold text-light-text dark:text-dark-text tabular-nums">${r.temperature}°C</td>
+            <td class="whitespace-nowrap px-4 py-2.5 text-right font-mono font-semibold tabular-nums ${isZ ? 'text-deloitte-amber' : 'text-light-muted dark:text-dark-muted'}">${r.zScore >= 0 ? '+' : ''}${r.zScore.toFixed(2)}σ</td>
+            <td class="whitespace-nowrap px-4 py-2.5">${statusBadge}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 10. DEVICE DETAIL MODAL
+    // =========================================================================
+    function openDeviceModal(deviceID) {
+      const rows = state.rawRecords.filter(r => r.deviceID === deviceID).sort((a, b) => a.timestamp - b.timestamp);
+      if (rows.length === 0) return;
+
+      const sample = rows[0];
+      let unhealthy = 0, sumT = 0, maxZ = 0;
+      for (let i = 0; i < rows.length; i++) {
+        if (rows[i].isUnhealthy) unhealthy++;
+        sumT += rows[i].temperature;
+        const az = Math.abs(rows[i].zScore);
+        if (az > maxZ) maxZ = az;
+      }
+
+      document.getElementById('modal-device-type').textContent = sample.deviceType;
+      document.getElementById('modal-device-location').textContent = `${formatFactoryName(sample.factory)} • ${sample.section} (${sample.city}, ${sample.country})`;
+      document.getElementById('modal-device-id').textContent = deviceID;
+      document.getElementById('modal-uptime').textContent = `${(((rows.length - unhealthy) / rows.length) * 100).toFixed(2)}%`;
+      document.getElementById('modal-downtime').textContent = `${((unhealthy * 10) / 60).toFixed(2)} jam`;
+      document.getElementById('modal-avg-temp').textContent = `${(sumT / rows.length).toFixed(2)}°C`;
+      document.getElementById('modal-max-z').textContent = `${maxZ.toFixed(2)}σ`;
+
+      const modal = document.getElementById('device-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      // Downsample cleanly to max ~180 points while ALWAYS preserving unhealthy / Z-anomaly points
+      const step = Math.max(1, Math.floor(rows.length / 180));
+      const sampled = [];
+      for (let i = 0; i < rows.length; i++) {
+        if (i % step === 0 || rows[i].isUnhealthy || Math.abs(rows[i].zScore) > state.zThreshold) {
+          sampled.push(rows[i]);
+        }
+      }
+
+      setTimeout(() => {
+        const el = document.getElementById('chart-modal-device');
+        if (!charts.modalDevice) charts.modalDevice = echarts.init(el);
+        const t = getChartTheme();
+        charts.modalDevice.setOption({
+          tooltip: {
+            trigger: 'axis',
+            backgroundColor: t.tooltipBg,
+            borderColor: t.tooltipBorder,
+            textStyle: { color: t.tooltipText, fontSize: 12 }
+          },
+          grid: { left: 38, right: 16, top: 18, bottom: 26 },
+          xAxis: {
+            type: 'category',
+            data: sampled.map(r => formatTimestampShort(r.timestamp)),
+            axisLine: { show: false },
+            axisTick: { show: false },
+            axisLabel: { color: t.muted, fontSize: 10 }
+          },
+          yAxis: {
+            type: 'value',
+            min: v => Math.floor(v.min - 1),
+            max: v => Math.ceil(v.max + 1),
+            splitLine: { lineStyle: { color: t.gridLine, type: 'dashed' } },
+            axisLabel: { color: t.muted, fontSize: 10, fontFamily: 'JetBrains Mono', formatter: v => `${v}°` }
+          },
+          series: [{
+            name: 'Temperature (°C)',
+            type: 'line',
+            smooth: 0.2,
+            lineStyle: { color: DELOITTE.green, width: 2 },
+            areaStyle: { color: 'rgba(134, 188, 37, 0.14)' },
+            data: sampled.map(r => ({
+              value: r.temperature,
+              symbolSize: r.isUnhealthy ? 9 : (Math.abs(r.zScore) > state.zThreshold ? 8 : 3),
+              itemStyle: {
+                color: r.isUnhealthy ? DELOITTE.orange : (Math.abs(r.zScore) > state.zThreshold ? DELOITTE.amber : DELOITTE.green)
+              }
+            }))
+          }]
+        }, true);
+        charts.modalDevice.resize();
+      }, 40);
+    }
+
+    function closeDeviceModal() {
+      const modal = document.getElementById('device-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 11. INTERACTIVE CONTROLS, NAVIGATION & CSV EXPORT
+    // =========================================================================
+    function switchView(viewName) {
+      state.activeView = viewName;
+      ['overview', 'factories', 'anomalies', 'logs'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
+      });
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewName);
+      });
+      toggleMobileSidebar(false);
+
+      if (state.lastAgg) {
+        if (viewName === 'factories') renderFactoriesView(state.lastAgg);
+        else if (viewName === 'anomalies') renderAnomaliesView(state.lastAgg);
+        else if (viewName === 'logs') renderLogsView();
+      }
+
+      setTimeout(resizeAllCharts, 40);
+    }
+
+    function toggleSidebarCollapse() {
+      const sb = document.getElementById('sidebar');
+      sb.classList.toggle('collapsed');
+      setTimeout(resizeAllCharts, 280);
+    }
+
+    function toggleMobileSidebar(open) {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('mobile-backdrop');
+      if (open) {
+        sb.classList.remove('-translate-x-full');
+        bd.classList.remove('hidden');
+      } else {
+        sb.classList.add('-translate-x-full');
+        bd.classList.add('hidden');
+      }
+    }
+
+    function setMainChartMode(mode) {
+      state.mainChartMode = mode;
+      setSegmentedActive(['btn-chart-bar', 'btn-chart-area'], mode === 'bar' ? 'btn-chart-bar' : 'btn-chart-area');
+      if (state.lastAgg) renderMainOverviewChart(state.lastAgg);
+    }
+
+    function setSpotlightMode(mode) {
+      state.spotlightMode = mode;
+      setSegmentedActive(['spotlight-btn-worst', 'spotlight-btn-best'], mode === 'worst' ? 'spotlight-btn-worst' : 'spotlight-btn-best');
+      if (state.lastAgg) renderSpotlightCard(state.lastAgg);
+    }
+
+    function setDeviceBreakdownMode(mode) {
+      state.deviceBreakdownMode = mode;
+      setSegmentedActive(['dt-mode-downtime', 'dt-mode-load'], mode === 'downtime' ? 'dt-mode-downtime' : 'dt-mode-load');
+      if (state.lastAgg) renderDeviceBreakdown(state.lastAgg);
+    }
+
+    function setGaugeMode(mode) {
+      state.gaugeMode = mode;
+      setSegmentedActive(['gauge-mode-health', 'gauge-mode-thermal'], mode === 'health' ? 'gauge-mode-health' : 'gauge-mode-thermal');
+      if (state.lastAgg) renderHealthGauge(state.lastAgg);
+    }
+
+    function setTrackerMode(mode) {
+      state.trackerMode = mode;
+      setSegmentedActive(['tracker-mode-factory', 'tracker-mode-section'], mode === 'factory' ? 'tracker-mode-factory' : 'tracker-mode-section');
+      if (state.lastAgg) {
+        renderHealthTracker(state.lastAgg);
+        lucide.createIcons();
+      }
+    }
+
+    function setLogWidgetFilter(mode) {
+      state.logWidgetFilter = mode;
+      setSegmentedActive(
+        ['log-filter-all', 'log-filter-unhealthy', 'log-filter-zscore'],
+        mode === 'all' ? 'log-filter-all' : mode === 'unhealthy' ? 'log-filter-unhealthy' : 'log-filter-zscore'
+      );
+      if (state.lastAgg) {
+        renderAnomalyLogsWidget(state.lastAgg);
+        lucide.createIcons();
+      }
+    }
+
+    function setSegmentedActive(ids, activeId) {
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (id === activeId) {
+          el.classList.add('bg-white', 'dark:bg-dark-card', 'shadow-xs', 'text-light-text', 'dark:text-dark-text');
+          el.classList.remove('text-light-muted', 'dark:text-dark-muted');
+        } else {
+          el.classList.remove('bg-white', 'dark:bg-dark-card', 'shadow-xs', 'text-light-text', 'dark:text-dark-text');
+          el.classList.add('text-light-muted', 'dark:text-dark-muted');
+        }
+      });
+    }
+
+    function cycleThermalLimit() {
+      const options = [30, 28, 27, 32];
+      const next = options[(options.indexOf(state.thermalLimit) + 1) % options.length];
+      state.thermalLimit = next;
+      if (state.lastAgg) {
+        state.lastAgg = computeAnalytics(state.filteredRecords);
+        renderThermalLimitBar(state.lastAgg);
+        renderHealthGauge(state.lastAgg);
+      }
+      showToast(`Batas aman suhu diperbarui ke ${next}°C`, 'info');
+    }
+
+    function onZThresholdChange(val) {
+      state.zThreshold = Number(val);
+      document.getElementById('zscore-threshold-label').textContent = `|Z| > ${state.zThreshold.toFixed(1)}σ`;
+      applyFiltersAndRender();
+    }
+
+    function toggleUnhealthyOnly() {
+      state.filters.unhealthyOnly = !state.filters.unhealthyOnly;
+      applyFiltersAndRender();
+      showToast(state.filters.unhealthyOnly ? 'Menampilkan insiden Unhealthy & Z-Anomaly saja' : 'Menampilkan seluruh data telemetri', 'info');
+    }
+
+    function quickFilterFactory(factory) {
+      state.filters.factory = state.filters.factory === factory ? 'all' : factory;
+      document.getElementById('filter-factory').value = state.filters.factory;
+      applyFiltersAndRender();
+    }
+
+    function quickFilterSection(section) {
+      state.filters.section = state.filters.section === section ? 'all' : section;
+      document.getElementById('filter-section').value = state.filters.section;
+      applyFiltersAndRender();
+    }
+
+    function quickFilterDeviceType(dt) {
+      state.filters.deviceType = state.filters.deviceType === dt ? 'all' : dt;
+      document.getElementById('filter-device-type').value = state.filters.deviceType;
+      applyFiltersAndRender();
+    }
+
+    function focusHotspotFromInsight() {
+      if (!state.hotspot.factory) return;
+      state.filters.factory = state.hotspot.factory;
+      state.filters.section = state.hotspot.section || 'all';
+      document.getElementById('filter-factory').value = state.filters.factory;
+      document.getElementById('filter-section').value = state.filters.section;
+      applyFiltersAndRender();
+      showToast(`Difokuskan ke hotspot ${formatFactoryShort(state.hotspot.factory)} • ${state.hotspot.section}`, 'info');
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      state.filters.search = '';
+      applyFiltersAndRender();
+    }
+
+    function resetFilters(silent = false) {
+      state.filters = { search: '', factory: 'all', section: 'all', deviceType: 'all', timeRange: 'all', unhealthyOnly: false };
+      document.getElementById('search-input').value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      document.getElementById('filter-factory').value = 'all';
+      document.getElementById('filter-section').value = 'all';
+      document.getElementById('filter-device-type').value = 'all';
+      document.getElementById('filter-timerange').value = 'all';
+      state.logsPage = 1;
+      applyFiltersAndRender();
+      if (!silent) showToast('Semua filter direset', 'info');
+    }
+
+    function updateActiveFilterIndicators() {
+      const f = state.filters;
+      const parts = [];
+      if (f.factory !== 'all') parts.push(f.factory.startsWith('country:') ? capitalize(f.factory.slice(8)) : formatFactoryShort(f.factory));
+      if (f.section !== 'all') parts.push(f.section);
+      if (f.deviceType !== 'all') parts.push(f.deviceType);
+      if (f.timeRange !== 'all') parts.push(f.timeRange);
+      if (f.unhealthyOnly) parts.push('Unhealthy/Z-Alert');
+      if (f.search.trim()) parts.push(`"${f.search.trim()}"`);
+
+      const box = document.getElementById('sidebar-filter-box');
+      if (parts.length > 0) {
+        box.classList.remove('hidden');
+        document.getElementById('sidebar-filter-text').textContent = parts.join(' • ');
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    function onLogsFilterChange() {
+      state.logsPage = 1;
+      renderLogsView();
+    }
+
+    function changeLogsPage(delta) {
+      state.logsPage = Math.max(1, state.logsPage + delta);
+      renderLogsView();
+    }
+
+    function exportFilteredCSV() {
+      const rows = state.activeView === 'logs' && state.logsFilteredCache.length > 0
+        ? state.logsFilteredCache
+        : state.filteredRecords;
+
+      if (rows.length === 0) {
+        showToast('Tidak ada data untuk diekspor', 'error');
+        return;
+      }
+
+      const maxExport = 50000;
+      const slice = rows.slice(0, maxExport);
+      const header = 'timestamp_iso,deviceID,deviceType,country,city,factory,section,status,temperature_c,z_score,is_z_anomaly\n';
+      const lines = slice.map(r =>
+        `${new Date(r.timestamp).toISOString()},${r.deviceID},${r.deviceType},${r.country},${r.city},${r.factory},${r.section},${r.status},${r.temperature},${r.zScore.toFixed(3)},${Math.abs(r.zScore) > state.zThreshold}`
+      );
+
+      const blob = new Blob([header + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `daikibo-telemetry-export-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast(`CSV diekspor (${slice.length.toLocaleString('id-ID')} baris${rows.length > maxExport ? ', dibatasi 50rb baris pertama' : ''})`, 'success');
+    }
+
+    // =========================================================================
+    // 12. UTILITIES & EVENT LISTENERS
+    // =========================================================================
+    function capitalize(s) {
+      return s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+    }
+
+    function formatFactoryName(name) {
+      return name
+        .replace(/^daikibo-factory-/, 'daikibo-')
+        .split(/[-\s]+/)
+        .filter(Boolean)
+        .map(capitalize)
+        .join(' ');
+    }
+
+    function formatFactoryShort(name) {
+      return name
+        .replace(/^daikibo-factory-/, '')
+        .replace(/^daikibo-/, '')
+        .split(/[-\s]+/)
+        .filter(Boolean)
+        .map(capitalize)
+        .join(' ');
+    }
+
+    function formatSectionName(sec) {
+      return sec.replace(/^section-/, 'Section ');
+    }
+
+    function formatShortDate(isoDay) {
+      const [y, m, d] = isoDay.split('-');
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      return `${Number(d)} ${months[Number(m) - 1]}`;
+    }
+
+    function formatTimestampShort(ts) {
+      const d = new Date(ts);
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      return `${d.getUTCDate()} ${months[d.getUTCMonth()]} ${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`;
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const accent = type === 'success' ? 'border-deloitte-green text-deloitte-green'
+        : type === 'error' ? 'border-deloitte-orange text-deloitte-orange'
+        : 'border-deloitte-green/60 text-deloitte-green';
+      const icon = type === 'success' ? 'check-circle-2' : type === 'error' ? 'alert-octagon' : 'info';
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 rounded-2xl border ${accent} bg-white dark:bg-dark-card px-4 py-3 text-xs font-semibold text-light-text dark:text-dark-text shadow-xl transition-all duration-300 translate-y-2 opacity-0`;
+      toast.innerHTML = `<i data-lucide="${icon}" class="h-4 w-4 shrink-0 ${type === 'error' ? 'text-deloitte-orange' : 'text-deloitte-green'}"></i><span>${msg}</span>`;
+      container.appendChild(toast);
+      lucide.createIcons({ nodes: [toast] });
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    function rerenderActiveCharts() {
+      if (!state.lastAgg) return;
+      renderMainOverviewChart(state.lastAgg);
+      renderHealthGauge(state.lastAgg);
+      if (state.activeView === 'factories') renderFactoriesView(state.lastAgg);
+      if (state.activeView === 'anomalies') renderAnomaliesView(state.lastAgg);
+    }
+
+    function resizeAllCharts() {
+      Object.values(charts).forEach(ch => {
+        if (ch && !ch.isDisposed()) ch.resize();
+      });
+    }
+
+    // Bind UI Events
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      // Search with debounce
+      let searchTimer = null;
+      const searchInput = document.getElementById('search-input');
+      searchInput.addEventListener('input', e => {
+        const val = e.target.value;
+        document.getElementById('clear-search-btn').classList.toggle('hidden', !val);
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          state.filters.search = val;
+          state.logsPage = 1;
+          applyFiltersAndRender();
+        }, 180);
+      });
+
+      // Dropdowns
+      document.getElementById('filter-factory').addEventListener('change', e => {
+        state.filters.factory = e.target.value;
+        state.logsPage = 1;
+        applyFiltersAndRender();
+      });
+      document.getElementById('filter-section').addEventListener('change', e => {
+        state.filters.section = e.target.value;
+        state.logsPage = 1;
+        applyFiltersAndRender();
+      });
+      document.getElementById('filter-device-type').addEventListener('change', e => {
+        state.filters.deviceType = e.target.value;
+        state.logsPage = 1;
+        applyFiltersAndRender();
+      });
+      document.getElementById('filter-timerange').addEventListener('change', e => {
+        state.filters.timeRange = e.target.value;
+        state.logsPage = 1;
+        applyFiltersAndRender();
+      });
+
+      // File Input Upload
+      document.getElementById('json-file-input').addEventListener('change', e => {
+        if (e.target.files && e.target.files[0]) {
+          handleFileObject(e.target.files[0]);
+          e.target.value = '';
+        }
+      });
+
+      // Global Drag & Drop Support
+      let dragDepth = 0;
+      const dropOverlay = document.getElementById('drop-overlay');
+      window.addEventListener('dragenter', e => {
+        e.preventDefault();
+        dragDepth++;
+        dropOverlay.classList.remove('hidden');
+        dropOverlay.classList.add('flex');
+      });
+      window.addEventListener('dragover', e => e.preventDefault());
+      window.addEventListener('dragleave', e => {
+        e.preventDefault();
+        dragDepth--;
+        if (dragDepth <= 0) {
+          dragDepth = 0;
+          dropOverlay.classList.add('hidden');
+          dropOverlay.classList.remove('flex');
+        }
+      });
+      window.addEventListener('drop', e => {
+        e.preventDefault();
+        dragDepth = 0;
+        dropOverlay.classList.add('hidden');
+        dropOverlay.classList.remove('flex');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleFileObject(e.dataTransfer.files[0]);
+        }
+      });
+
+      // Keyboard Escape for modal
+      window.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeDeviceModal();
+      });
+
+      // Responsive ECharts Resize
+      window.addEventListener('resize', resizeAllCharts);
+
+      // Start Auto-Load Telemetry
+      tryAutoLoadTelemetry();
+    });
+  </script>
+</body>
 </html>
